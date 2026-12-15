@@ -1,10 +1,11 @@
 ---
 layout: home
-title: Praise Oluwafisayo Omosanya
 ---
 <span class="tag">Technologist</span>
 
-# Building in public. Writing about Africa's digital economy.
+# Praise Oluwafisayo Omosanya
+
+Building in public. Writing about Africa's digital economy.
 
 <div class="rule"></div>
 
