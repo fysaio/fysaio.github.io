@@ -12,8 +12,7 @@ layout: default
 </div>
 
 <div class="cards">
-  <a class="card" href="/portfolio/"><div class="art"></div><h2>Portfolio</h2><p>What I've built and who I've built it for.</p></a>
-  <a class="card" href="/projects/"><div class="art"></div><h2>Projects</h2><p>Open source work, in public.</p></a>
+  <a class="card" href="/projects/"><div class="art"></div><h2>Projects</h2><p>The things I've built, in public.</p></a>
   <a class="card" href="/writing/"><div class="art"></div><h2>Writing</h2><p>Notes and essays on Africa's digital economy.</p></a>
 </div>
 
