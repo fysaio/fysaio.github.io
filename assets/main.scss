@@ -83,3 +83,12 @@ img { image-rendering: pixelated; max-width: 100%; }
 /* posts list */
 .post-link { font-weight: 800; letter-spacing: -0.03em; }
 .post-meta { font-family: "Silkscreen", monospace; font-size: 0.7rem; }
+
+.hero { display: flex; gap: 2rem; align-items: center; margin: 2rem 0; flex-wrap: wrap; }
+.hero-text { flex: 1 1 280px; }
+.portrait { width: 220px; image-rendering: pixelated; border: 3px solid #0a0a0a; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 2rem 0; }
+.cards a.card { text-decoration: none; color: inherit; }
+.post-row { display: flex; gap: 1rem; padding: .75rem 0; border-bottom: 2px solid #0a0a0a; text-decoration: none; }
+.post-date { font-family: 'Silkscreen', monospace; min-width: 8rem; }
+.subscribe { border: 3px solid #0a0a0a; padding: 1.25rem; margin: 2rem 0; background: #F5B400; }
