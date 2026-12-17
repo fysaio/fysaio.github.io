@@ -62,7 +62,7 @@ body::before {
 }
 
 .page-content {
-  padding: 2.5rem 0 3rem;
+  padding: 2rem 0 2.5rem;
 }
 
 // ---------- Links with Left-to-Right Underline Sweep ----------
@@ -129,15 +129,15 @@ h1 {
   position: sticky;
   top: 0;
   z-index: 200;
-  border-top: 5px solid var(--blue);
-  border-bottom: 3px solid var(--ink);
+  border-top: 4px solid var(--blue);
+  border-bottom: 1.5px solid var(--ink);
   background: var(--white);
-  min-height: 62px;
+  min-height: 58px;
   transition: box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 4px 0 var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
 }
 
 .site-header .wrapper {
@@ -189,7 +189,7 @@ h1 {
   color: var(--ink);
   margin-left: 0;
   padding: 6px 10px;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   text-decoration: none;
   display: inline-block;
   line-height: 1;
@@ -210,10 +210,10 @@ h1 {
 // ---------- Reading Progress Bar (Post Pages) ----------
 .reading-progress {
   position: fixed;
-  top: 66px;
+  top: 62px;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 3px;
   z-index: 199;
   pointer-events: none;
   background: transparent;
@@ -229,9 +229,9 @@ h1 {
 
 // ---------- Footer ----------
 .site-footer {
-  border-top: 3px solid var(--ink);
+  border-top: 1.5px solid var(--ink);
   background: var(--white);
-  padding: 1.4rem 0;
+  padding: 1.2rem 0;
 }
 
 .footer-inner {
@@ -240,6 +240,12 @@ h1 {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.footer-inner::before,
+.footer-inner::after {
+  content: none;
+  display: none;
 }
 
 .footer-copy {
@@ -261,7 +267,7 @@ h1 {
   color: var(--ink);
   text-decoration: none;
   padding: 4px 8px;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
 }
 
 .footer-links a:hover {
@@ -277,10 +283,10 @@ h1 {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 3px 9px;
+  padding: 3px 8px;
   background: var(--blue);
   color: var(--white);
-  border: 3px solid var(--ink);
+  border: 1.5px solid var(--ink);
   line-height: 1.3;
 }
 
@@ -293,11 +299,11 @@ h1 {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-decoration: none;
-  padding: 10px 15px;
+  padding: 8px 13px;
   background: var(--blue);
   color: var(--white);
-  border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
   transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.12s ease;
 }
 
@@ -306,21 +312,21 @@ h1 {
 }
 
 .btn-pixel:hover {
-  transform: translate(4px, 4px);
-  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
   background: var(--ink);
   color: var(--pink);
 }
 
 .btn-pixel:active {
-  transform: translate(6px, 6px);
+  transform: translate(3px, 3px);
   box-shadow: 0 0 0 var(--ink);
 }
 
 .btn-pixel.btn-secondary {
   background: var(--white);
   color: var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .btn-pixel.btn-secondary:visited {
@@ -330,13 +336,18 @@ h1 {
 .btn-pixel.btn-secondary:hover {
   background: var(--yellow);
   color: var(--ink);
-  transform: translate(4px, 4px);
-  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .btn-pixel.btn-secondary:active {
-  transform: translate(6px, 6px);
+  transform: translate(3px, 3px);
   box-shadow: 0 0 0 var(--ink);
+}
+
+.btn-pixel.btn-large {
+  font-size: 0.9rem;
+  padding: 11px 18px;
 }
 
 .btn-icon {
@@ -347,13 +358,13 @@ h1 {
 // ---------- Hero ----------
 .hero {
   display: flex;
-  gap: 2.25rem;
+  gap: 2rem;
   align-items: center;
-  padding: 2rem;
+  padding: 1.6rem;
   margin-bottom: 0;
   background: var(--white);
-  border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .hero-text {
@@ -385,8 +396,8 @@ h1 {
   width: 196px;
   height: auto;
   image-rendering: pixelated;
-  border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--blue);
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--blue);
   background: var(--white);
 }
 
@@ -395,14 +406,14 @@ h1 {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  margin-top: 2.75rem;
-  margin-bottom: 2.75rem;
+  margin-top: 2.25rem;
+  margin-bottom: 2.25rem;
   background: var(--ink);
   color: var(--pink);
-  border-top: 3px solid var(--ink);
-  border-bottom: 3px solid var(--ink);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
   overflow: hidden;
-  padding: 0.9rem 0;
+  padding: 0.75rem 0;
 }
 
 .marquee {
@@ -438,7 +449,7 @@ h1 {
 
 // ---------- Sections ----------
 .section {
-  margin: 2.75rem 0;
+  margin: 2.25rem 0;
 }
 
 .section-head {
@@ -446,9 +457,9 @@ h1 {
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 3px solid var(--ink);
-  padding-bottom: 0.5rem;
-  margin-bottom: 1.35rem;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1.2rem;
 }
 
 .section-label {
@@ -470,9 +481,9 @@ h1 {
 
 // ---------- Page Headers ----------
 .page-head {
-  margin-bottom: 2rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 3px solid var(--ink);
+  margin-bottom: 1.6rem;
+  padding-bottom: 1rem;
+  border-bottom: 1.5px solid var(--ink);
 }
 
 .page-head--plain {
@@ -512,8 +523,8 @@ a.post-card {
   display: flex;
   flex-direction: column;
   background: var(--white);
-  border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
   text-decoration: none;
   color: var(--ink);
   transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -527,7 +538,7 @@ a.post-card:visited {
 
 .post-card:hover,
 a.post-card:hover {
-  transform: translate(4px, 4px);
+  transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--ink);
   background: var(--white);
   color: var(--ink);
@@ -535,17 +546,17 @@ a.post-card:hover {
 
 .post-card:active,
 a.post-card:active {
-  transform: translate(6px, 6px);
+  transform: translate(4px, 4px);
   box-shadow: 0 0 0 var(--ink);
 }
 
 .post-card-art {
   position: relative;
-  height: 112px;
-  border-bottom: 3px solid var(--ink);
+  height: 108px;
+  border-bottom: 1.5px solid var(--ink);
   display: flex;
   align-items: flex-end;
-  padding: 0.75rem 0.9rem;
+  padding: 0.7rem 0.85rem;
 }
 
 // Two-tone geometric CSS patterns matching the RASTER/27 colour system
@@ -593,8 +604,8 @@ a.post-card:active {
   text-transform: uppercase;
   background: var(--white);
   color: var(--ink);
-  border: 2px solid var(--ink);
-  padding: 2px 8px;
+  border: 1.5px solid var(--ink);
+  padding: 2px 7px;
   box-shadow: 2px 2px 0 var(--ink);
 }
 
@@ -678,12 +689,12 @@ a.post-card:active {
 
 // ---------- Subscribe Callout (Yellow + Ink) ----------
 .subscribe {
-  border: 3px solid var(--ink);
-  padding: 1.35rem 1.5rem;
-  margin: 2.75rem 0 0.5rem;
+  border: 1.5px solid var(--ink);
+  padding: 1.15rem 1.25rem;
+  margin: 2.25rem 0 0.5rem;
   background: var(--yellow);
   color: var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .subscribe-head h2 {
@@ -741,8 +752,8 @@ a.post-card:active {
 
 .subscribe-embed .formkit-input {
   width: 100% !important;
-  height: 44px !important;
-  border: 3px solid var(--ink) !important;
+  height: 42px !important;
+  border: 1.5px solid var(--ink) !important;
   border-radius: 0 !important;
   background: var(--white) !important;
   color: var(--ink) !important;
@@ -756,8 +767,8 @@ a.post-card:active {
 .subscribe-embed .formkit-submit {
   flex: 0 0 auto !important;
   width: auto !important;
-  height: 44px !important;
-  border: 3px solid var(--ink) !important;
+  height: 42px !important;
+  border: 1.5px solid var(--ink) !important;
   border-radius: 0 !important;
   background: var(--ink) !important;
   color: var(--white) !important;
@@ -765,8 +776,8 @@ a.post-card:active {
   font-size: 0.82rem !important;
   text-transform: uppercase !important;
   letter-spacing: 0.04em !important;
-  padding: 0 18px !important;
-  box-shadow: 4px 4px 0 var(--blue) !important;
+  padding: 0 16px !important;
+  box-shadow: 3px 3px 0 var(--blue) !important;
   margin: 0 !important;
   cursor: pointer !important;
   display: inline-flex !important;
@@ -785,11 +796,11 @@ a.post-card:active {
   background: var(--blue) !important;
   color: var(--white) !important;
   transform: translate(2px, 2px) !important;
-  box-shadow: 2px 2px 0 var(--ink) !important;
+  box-shadow: 1px 1px 0 var(--ink) !important;
 }
 
 .subscribe-embed .formkit-submit:active {
-  transform: translate(4px, 4px) !important;
+  transform: translate(3px, 3px) !important;
   box-shadow: 0 0 0 var(--ink) !important;
 }
 
@@ -806,14 +817,14 @@ a.post-card:active {
 // ---------- Post Article ----------
 .post {
   background: var(--white);
-  border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
-  padding: 2rem 2.25rem;
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 1.6rem 1.75rem;
 }
 
 .back-link {
   display: inline-block;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
   font-family: var(--pixel);
   text-transform: uppercase;
   font-size: 0.78rem;
@@ -827,9 +838,9 @@ a.post-card:active {
 }
 
 .post-header {
-  border-bottom: 3px solid var(--ink);
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.75rem;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.5rem;
 }
 
 .post-title {
@@ -886,7 +897,7 @@ a.post-card:active {
   font-family: var(--mono);
   font-size: 0.88em;
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--ink);
   padding: 1px 5px;
 }
 
@@ -895,7 +906,7 @@ a.post-card:active {
   font-size: 0.88rem;
   background: var(--ink);
   color: var(--pink);
-  border: 3px solid var(--ink);
+  border: 1.5px solid var(--ink);
   padding: 1rem 1.15rem;
   overflow-x: auto;
 }
@@ -909,8 +920,8 @@ a.post-card:active {
 
 .post-content hr {
   border: 0;
-  border-top: 3px solid var(--ink);
-  margin: 2.25rem 0;
+  border-top: 1.5px solid var(--ink);
+  margin: 2rem 0;
 }
 
 // ---------- Motion: Hero Load & Stepped Scroll Reveal ----------
@@ -1016,8 +1027,8 @@ a.post-card:active {
   .hero {
     flex-direction: column-reverse;
     align-items: flex-start;
-    padding: 1.4rem;
-    gap: 1.4rem;
+    padding: 1.15rem;
+    gap: 1.2rem;
   }
 
   .portrait {
@@ -1030,7 +1041,7 @@ a.post-card:active {
   }
 
   .subscribe {
-    padding: 1.15rem;
+    padding: 1rem;
   }
 
   .subscribe-embed .formkit-submit {
@@ -1039,6 +1050,18 @@ a.post-card:active {
   }
 
   .post {
-    padding: 1.35rem 1.2rem;
+    padding: 1.15rem 1.05rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .footer-links {
+    justify-content: center;
+    gap: 0.45rem;
   }
 }

@@ -14,16 +14,12 @@ permalink: /writing/
 <header class="page-head">
   <span class="tag">{{ visible_posts | size }} {% if visible_posts.size == 1 %}POST{% else %}POSTS{% endif %}</span>
   <h1>Writing</h1>
-  <p class="page-lead">Notes, essays, and study logs on technology, policy, and Africa's digital economy.</p>
+  <p class="page-lead">Short, direct essays on technology, policy and Africa's digital economy. I take a position and say why.</p>
 </header>
 
 {% if visible_posts.size == 0 %}
-  <div class="empty-card" data-reveal>
-    <div class="empty-card-art" aria-hidden="true"></div>
-    <div class="empty-card-body">
-      <h2>No posts yet</h2>
-      <p>New essays and notes will appear here once published.</p>
-    </div>
+  <div data-reveal>
+    {% include subscribe.html heading="Get the first essay in your inbox." %}
   </div>
 {% else %}
   {% assign grid_mod = "post-grid--three" %}
