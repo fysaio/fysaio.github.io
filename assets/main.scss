@@ -2,128 +2,814 @@
 ---
 @import "minima";
 
-// ---------- Colors. Change these to change the whole site ----------
-$blue:   #1F3FFF;
-$ink:    #0a0a0a;
-$paper:  #ffffff;
-$pink:   #F0359A;
-$green:  #1DB37A;
-$yellow: #F5B400;
-$purple: #8B5CF6;
-$orange: #FF5A36;
+// ---------- Tokens ----------
+$blue:       #1F3FFF;
+$ink:        #0B0B0F;
+$muted:      #4B4B57;
+$paper:      #FFFFFF;
+$paper-soft: #F7F7F5;
+$border-dim: #D8D8D2;
 
-$accent: $blue;   // main brand color. Try $orange or $pink here
-$pixel: 'Silkscreen', monospace;
+$pink:       #F0359A;
+$green:      #1DB37A;
+$yellow:     #F5B400;
+$purple:     #8B5CF6;
+$orange:     #FF5A36;
+
+$accent: $blue;
+$pixel:  'Silkscreen', monospace;
+$sans:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$mono:   'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+// 4x4 Bayer dithered gradient SVG (16x32px, tiled horizontally, pixel-crisp)
+$bayer-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='32' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2' fill='%23000' fill-opacity='.26'/%3E%3Crect x='4' y='0' width='2' height='2' fill='%23000' fill-opacity='.26'/%3E%3Crect x='8' y='0' width='2' height='2' fill='%23000' fill-opacity='.26'/%3E%3Crect x='12' y='0' width='2' height='2' fill='%23000' fill-opacity='.26'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23000' fill-opacity='.26'/%3E%3Crect x='6' y='2' width='2' height='2' fill='%23000' fill-opacity='.26'/%3E%3Crect x='10' y='2' width='2' height='2' fill='%23000' fill-opacity='.26'/%3E%3Crect x='14' y='2' width='2' height='2' fill='%23000' fill-opacity='.26'/%3E%3Crect x='0' y='4' width='2' height='2' fill='%23000' fill-opacity='.24'/%3E%3Crect x='8' y='4' width='2' height='2' fill='%23000' fill-opacity='.24'/%3E%3Crect x='2' y='6' width='2' height='2' fill='%23000' fill-opacity='.24'/%3E%3Crect x='10' y='6' width='2' height='2' fill='%23000' fill-opacity='.24'/%3E%3Crect x='4' y='8' width='2' height='2' fill='%23000' fill-opacity='.20'/%3E%3Crect x='12' y='8' width='2' height='2' fill='%23000' fill-opacity='.20'/%3E%3Crect x='0' y='10' width='2' height='2' fill='%23000' fill-opacity='.20'/%3E%3Crect x='8' y='10' width='2' height='2' fill='%23000' fill-opacity='.20'/%3E%3Crect x='6' y='12' width='2' height='2' fill='%23000' fill-opacity='.16'/%3E%3Crect x='14' y='12' width='2' height='2' fill='%23000' fill-opacity='.16'/%3E%3Crect x='2' y='16' width='2' height='2' fill='%23000' fill-opacity='.12'/%3E%3Crect x='10' y='16' width='2' height='2' fill='%23000' fill-opacity='.12'/%3E%3Crect x='6' y='20' width='2' height='2' fill='%23000' fill-opacity='.09'/%3E%3Crect x='14' y='24' width='2' height='2' fill='%23000' fill-opacity='.07'/%3E%3Crect x='4' y='28' width='2' height='2' fill='%23fff' fill-opacity='.14'/%3E%3Crect x='12' y='30' width='2' height='2' fill='%23fff' fill-opacity='.14'/%3E%3C/svg%3E");
 
 // ---------- Base ----------
-body { font-family: 'Inter', sans-serif; color: $ink; background: $paper; line-height: 1.6; }
-a { color: $accent; }
-a:hover { text-decoration: none; background: $ink; color: $paper; }
-h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: -0.02em; color: $ink; }
-h1 { font-size: 2.4rem; line-height: 1.1; margin: 0.5rem 0 1rem; }
-
-// ---------- Header and footer ----------
-.site-header { border-top: 8px solid $accent; border-bottom: 3px solid $ink; background: $paper; }
-.site-title, .site-title:visited {
-  font-family: $pixel; font-weight: 700; font-size: 1.6rem; letter-spacing: 0.04em;
-  color: $accent; text-transform: lowercase;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
-.site-nav .page-link { font-family: $pixel; text-transform: uppercase; font-size: 0.9rem; color: $ink; margin-left: 14px; }
-.site-nav .page-link:hover { background: $accent; color: $paper; }
-.site-footer { border-top: 3px solid $ink; font-family: $pixel; font-size: 0.8rem; }
 
-// ---------- Small parts ----------
+body {
+  font-family: $sans;
+  color: $ink;
+  background-color: $paper-soft;
+  background-image: radial-gradient(rgba(11, 11, 15, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrapper {
+  max-width: 920px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.page-content {
+  padding: 2.5rem 0 3rem;
+}
+
+a {
+  color: $accent;
+  text-underline-offset: 3px;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+a:hover {
+  color: $ink;
+}
+
+h1, h2, h3, h4 {
+  font-family: $sans;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $ink;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  line-height: 1.08;
+  margin: 0.6rem 0 0.85rem;
+}
+
+// ---------- Header & Navigation ----------
+.site-header {
+  border-top: 5px solid $accent;
+  border-bottom: 2px solid $ink;
+  background: $paper;
+  min-height: 60px;
+}
+
+.site-header .wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+}
+
+.site-title,
+.site-title:visited {
+  font-family: $pixel;
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
+  color: $accent;
+  text-transform: lowercase;
+  line-height: 1;
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.site-title:hover {
+  color: $ink;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  line-height: 1;
+  float: none;
+  position: static;
+  border: 0;
+  background: transparent;
+}
+
+.site-nav .page-link {
+  font-family: $pixel;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  color: $ink;
+  margin-left: 0;
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  text-decoration: none;
+  display: inline-block;
+  line-height: 1;
+}
+
+.site-nav .page-link:hover,
+.site-nav .page-link.is-active {
+  background: $ink;
+  color: $paper;
+}
+
+.site-nav .page-link.is-active {
+  border-color: $ink;
+  background: $accent;
+  color: $paper;
+}
+
+// ---------- Footer ----------
+.site-footer {
+  border-top: 2px solid $ink;
+  background: $paper;
+  padding: 1.4rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-family: $pixel;
+  font-size: 0.78rem;
+  color: $muted;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-links a {
+  font-family: $pixel;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: $ink;
+  text-decoration: none;
+  padding: 3px 6px;
+}
+
+.footer-links a:hover {
+  background: $accent;
+  color: $paper;
+}
+
+// ---------- Shared UI Primitives ----------
 .tag {
-  display: inline-block; font-family: $pixel; font-size: 0.75rem; letter-spacing: 0.08em;
-  padding: 4px 10px; background: $accent; color: $paper; border: 2px solid $ink;
+  display: inline-block;
+  font-family: $pixel;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  background: $accent;
+  color: $paper;
+  border: 2px solid $ink;
+  line-height: 1.3;
 }
-.rule { border: 0; border-top: 3px solid $ink; margin: 2rem 0; }
-.big-number { font-family: $pixel; font-weight: 700; font-size: 3.2rem; line-height: 1; color: $accent; }
-.section-label {
-  font-family: $pixel; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em;
-  border-bottom: 3px solid $ink; padding-bottom: 0.4rem; margin: 3rem 0 1.25rem;
+
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: $pixel;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  padding: 9px 14px;
+  background: $ink;
+  color: $paper;
+  border: 2px solid $ink;
+  box-shadow: 3px 3px 0 $accent;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.btn-pixel:visited {
+  color: $paper;
+}
+
+.btn-pixel:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 $accent;
+  background: $accent;
+  color: $paper;
+}
+
+.btn-pixel.btn-secondary {
+  background: $paper;
+  color: $ink;
+  box-shadow: 3px 3px 0 $ink;
+}
+
+.btn-pixel.btn-secondary:visited {
+  color: $ink;
+}
+
+.btn-pixel.btn-secondary:hover {
+  background: $yellow;
+  color: $ink;
+  box-shadow: 1px 1px 0 $ink;
+}
+
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: $pixel;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $ink;
+  padding: 8px 11px;
+  border: 2px solid $ink;
+  background: $paper;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.link-pill:visited {
+  color: $ink;
+}
+
+.link-pill:hover {
+  background: $ink;
+  color: $paper;
 }
 
 // ---------- Hero ----------
-.hero { display: flex; gap: 2rem; align-items: center; margin: 2rem 0; flex-wrap: wrap; }
-.hero-text { flex: 1 1 280px; }
-.portrait { width: 220px; image-rendering: pixelated; border: 3px solid $ink; box-shadow: 8px 8px 0 $accent; background: #fff; }
-.intro { font-size: 1.15rem; max-width: 640px; }
-
-// ---------- Cards ----------
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
-.card, a.card {
-  display: block; border: 3px solid $ink; background: #fff; box-shadow: 6px 6px 0 $ink;
-  text-decoration: none; color: $ink; transition: transform 0.1s, box-shadow 0.1s;
+.hero {
+  display: flex;
+  gap: 2.25rem;
+  align-items: center;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  background: $paper;
+  border: 2px solid $ink;
+  box-shadow: 6px 6px 0 $ink;
 }
-.card:hover, a.card:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 $ink; background: #fff; color: $ink; }
-.card .art {
-  height: 110px; border-bottom: 3px solid $ink; background-color: $accent;
+
+.hero-text {
+  flex: 1 1 320px;
+}
+
+.hero-bio {
+  font-size: 1.06rem;
+  color: $muted;
+  margin: 0 0 1.4rem;
+  max-width: 54ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.hero-media {
+  flex: 0 0 auto;
+}
+
+.portrait {
+  display: block;
+  width: 196px;
+  height: auto;
+  image-rendering: pixelated;
+  border: 2px solid $ink;
+  box-shadow: 6px 6px 0 $accent;
+  background: $paper;
+}
+
+// ---------- Sections ----------
+.section {
+  margin: 2.75rem 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 2px solid $ink;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.section-label {
+  font-family: $pixel;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.section-more {
+  font-family: $pixel;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $accent;
+}
+
+.section-more:hover {
+  background: $accent;
+  color: $paper;
+  padding: 2px 5px;
+}
+
+// ---------- Page Headers (Writing / Projects) ----------
+.page-head {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid $ink;
+}
+
+.page-head--plain {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 1.5rem;
+}
+
+.page-lead {
+  font-size: 1.06rem;
+  color: $muted;
+  margin: 0;
+  max-width: 58ch;
+}
+
+// ---------- Dithered Blog Card Grid ----------
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.4rem;
+}
+
+.post-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.post-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.post-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.post-card,
+a.post-card {
+  display: flex;
+  flex-direction: column;
+  background: $paper;
+  border: 2px solid $ink;
+  box-shadow: 5px 5px 0 $ink;
+  text-decoration: none;
+  color: $ink;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  overflow: hidden;
+}
+
+.post-card:visited,
+a.post-card:visited {
+  color: $ink;
+}
+
+.post-card:hover,
+a.post-card:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 $ink;
+  background: $paper;
+  color: $ink;
+}
+
+.post-card-art {
+  position: relative;
+  height: 108px;
+  border-bottom: 2px solid $ink;
+  background-color: $blue;
   background-image:
-    linear-gradient(45deg, rgba(0,0,0,.16) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.16) 75%),
-    linear-gradient(45deg, rgba(0,0,0,.16) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.16) 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 10px 10px;
-}
-.card h2 { font-size: 1.3rem; margin: 0.8rem 1rem 0.2rem; }
-.card p { margin: 0 1rem 1rem; font-size: 0.95rem; }
-.card:nth-child(1) .art { background-color: $blue; }
-.card:nth-child(2) .art { background-color: $pink; }
-.card:nth-child(3) .art { background-color: $green; }
-.card:nth-child(4) .art { background-color: $yellow; }
-.card:nth-child(5) .art { background-color: $purple; }
-.card:nth-child(6) .art { background-color: $orange; }
-
-// ---------- "What I'm doing" steps ----------
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; }
-.step { border-top: 3px solid $ink; padding-top: 0.75rem; }
-.step h3 { margin: 0.5rem 0 0.25rem; font-size: 1.15rem; }
-.step p { margin: 0; font-size: 0.95rem; }
-
-// ---------- Latest writing snippets ----------
-.snippet { display: block; padding: 1rem 0; border-bottom: 2px dashed $ink; text-decoration: none; color: $ink; }
-.snippet:hover { background: transparent; color: $ink; }
-.snippet:hover .snippet-title { background: $accent; color: $paper; }
-.snippet-date { font-family: $pixel; font-size: 0.8rem; text-transform: uppercase; }
-.snippet-title { display: inline; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
-.snippet p { margin: 0.4rem 0 0; }
-.more { display: inline-block; margin-top: 1rem; font-family: $pixel; text-transform: uppercase; font-size: 0.85rem; }
-
-// ---------- Writing page list ----------
-.wr-row { display: flex; gap: 1rem; padding: 0.9rem 0; border-bottom: 2px solid $ink; text-decoration: none; color: $ink; }
-.wr-row:hover { background: $accent; color: $paper; }
-.wr-date { font-family: $pixel; min-width: 8.5rem; font-size: 0.85rem; text-transform: uppercase; }
-.wr-title { font-weight: 800; font-size: 1.1rem; }
-
-// ---------- Elsewhere links ----------
-.elsewhere { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-.elsewhere a {
-  font-family: $pixel; text-transform: uppercase; font-size: 0.85rem; text-decoration: none;
-  color: $ink; border: 3px solid $ink; padding: 6px 12px; box-shadow: 4px 4px 0 $ink; background: #fff;
-}
-.elsewhere a:hover { background: $accent; color: $paper; }
-
-// ---------- Subscribe box ----------
-.subscribe { border: 3px solid $ink; padding: 1.25rem 1.5rem; margin: 3rem 0; background: $yellow; box-shadow: 6px 6px 0 $ink; }
-.subscribe h2 { margin-top: 0; font-size: 1.3rem; }
-.subscribe p { margin: 0 0 0.75rem; }
-.subscribe a { color: $ink; }
-.subscribe input[type=email], .subscribe input[type=text] {
-  border: 3px solid $ink; padding: 10px; font-size: 1rem; background: #fff; max-width: 100%;
-}
-.subscribe button, .subscribe input[type=submit] {
-  border: 3px solid $ink; background: $ink; color: #fff; font-family: $pixel; text-transform: uppercase;
-  padding: 10px 16px; font-size: 0.9rem; cursor: pointer;
+    $bayer-dither,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, transparent 55%, rgba(0, 0, 0, 0.18) 100%);
+  background-size: 16px 32px, 100% 100%;
+  background-repeat: repeat-x, no-repeat;
+  background-position: top left, center;
+  image-rendering: pixelated;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.75rem 0.9rem;
 }
 
-// ---------- Post pages ----------
-.post-header { border-bottom: 3px solid $ink; padding-bottom: 1.25rem; margin-bottom: 2rem; }
-.post-title { font-size: 2.6rem; line-height: 1.05; letter-spacing: -0.03em; margin: 0.9rem 0 0.8rem; }
-.post-meta { font-family: $pixel; font-size: 0.85rem; text-transform: uppercase; color: $ink; margin: 0; }
-.post-content { font-size: 1.12rem; line-height: 1.8; max-width: 680px; }
-.post-content p { margin-bottom: 1.4rem; }
-.post-content h2 { font-size: 1.6rem; margin: 2.75rem 0 1rem; border-left: 10px solid $accent; padding-left: 0.75rem; }
-.post-content h3 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
-.post-content blockquote { border-left: 6px solid $accent; padding-left: 1rem; color: $ink; font-style: normal; font-weight: 600; }
-.post-content hr { border: 0; border-top: 3px solid $ink; margin: 2.5rem 0; }
-.back-link { display: inline-block; margin-bottom: 1rem; font-family: $pixel; text-transform: uppercase; font-size: 0.85rem; }
+.post-card:nth-child(6n + 1) .post-card-art { background-color: $blue; }
+.post-card:nth-child(6n + 2) .post-card-art { background-color: $pink; }
+.post-card:nth-child(6n + 3) .post-card-art { background-color: $green; }
+.post-card:nth-child(6n + 4) .post-card-art { background-color: $yellow; }
+.post-card:nth-child(6n + 5) .post-card-art { background-color: $purple; }
+.post-card:nth-child(6n + 6) .post-card-art { background-color: $orange; }
+
+.post-card-tag {
+  font-family: $pixel;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: $paper;
+  color: $ink;
+  border: 2px solid $ink;
+  padding: 2px 8px;
+  box-shadow: 2px 2px 0 $ink;
+}
+
+.post-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.post-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: $pixel;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: $muted;
+  margin-bottom: 0.45rem;
+}
+
+.post-card-title {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  transition: color 0.12s ease;
+}
+
+.post-card:hover .post-card-title {
+  color: $accent;
+}
+
+.post-card-excerpt {
+  font-size: 0.93rem;
+  color: $muted;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+  flex: 1 1 auto;
+}
+
+.post-card-read {
+  font-family: $pixel;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: $accent;
+  align-self: flex-start;
+}
+
+// ---------- Empty / Projects Placeholder Card ----------
+.empty-card {
+  background: $paper;
+  border: 2px solid $ink;
+  box-shadow: 5px 5px 0 $ink;
+  overflow: hidden;
+  max-width: 540px;
+}
+
+.empty-card-art {
+  height: 96px;
+  border-bottom: 2px solid $ink;
+  background-color: $green;
+  background-image: $bayer-dither;
+  background-size: 16px 32px;
+  background-repeat: repeat-x;
+  image-rendering: pixelated;
+}
+
+.empty-card-body {
+  padding: 1.25rem;
+}
+
+.empty-card-body h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+.empty-card-body p {
+  margin: 0;
+  color: $muted;
+}
+
+// ---------- Subscribe / Follow Callout ----------
+.subscribe {
+  border: 2px solid $ink;
+  padding: 1.35rem 1.5rem;
+  margin: 2.75rem 0 0.5rem;
+  background: $yellow;
+  box-shadow: 5px 5px 0 $ink;
+}
+
+.subscribe-head h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.subscribe-head p {
+  margin: 0 0 1rem;
+  font-size: 0.96rem;
+  color: $ink;
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.subscribe-form input[type="email"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  border: 2px solid $ink;
+  background: $paper;
+  color: $ink;
+  font-family: $sans;
+  font-size: 0.96rem;
+  padding: 9px 12px;
+}
+
+.subscribe-form input[type="email"]:focus {
+  outline: 2px solid $accent;
+  outline-offset: 1px;
+}
+
+.subscribe-form .btn-pixel {
+  cursor: pointer;
+}
+
+.subscribe-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  color: $ink;
+}
+
+// Style Kit's injected form to match the site's hard-bordered pixel UI
+.subscribe-embed .formkit-form[data-uid="6afeb3c072"] {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  box-shadow: none !important;
+}
+
+.subscribe-embed .formkit-fields {
+  display: flex !important;
+  gap: 0.65rem !important;
+  flex-wrap: wrap !important;
+  margin: 0 !important;
+}
+
+.subscribe-embed .formkit-field {
+  flex: 1 1 220px !important;
+  margin: 0 !important;
+}
+
+.subscribe-embed .formkit-input {
+  width: 100% !important;
+  border: 2px solid $ink !important;
+  border-radius: 0 !important;
+  background: $paper !important;
+  color: $ink !important;
+  font-family: $sans !important;
+  font-size: 0.96rem !important;
+  padding: 9px 12px !important;
+  line-height: 1.4 !important;
+}
+
+.subscribe-embed .formkit-submit {
+  border: 2px solid $ink !important;
+  border-radius: 0 !important;
+  background: $ink !important;
+  color: $paper !important;
+  font-family: $pixel !important;
+  font-size: 0.82rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 9px 16px !important;
+  box-shadow: 3px 3px 0 $accent !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+}
+
+.subscribe-embed .formkit-submit:hover {
+  background: $accent !important;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 $accent !important;
+}
+
+.subscribe-embed .formkit-powered-by-convertkit-container {
+  display: none !important;
+}
+
+// ---------- Contact ----------
+.home-contact {
+  margin: 2rem 0 0;
+  font-size: 0.96rem;
+  color: $muted;
+}
+
+.home-contact strong {
+  font-family: $pixel;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: $ink;
+  margin-right: 0.35rem;
+}
+
+.contact-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: $muted;
+}
+
+// ---------- Post Article ----------
+.post {
+  background: $paper;
+  border: 2px solid $ink;
+  box-shadow: 6px 6px 0 $ink;
+  padding: 2rem 2.25rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-family: $pixel;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  text-decoration: none;
+  color: $muted;
+}
+
+.back-link:hover {
+  color: $accent;
+}
+
+.post-header {
+  border-bottom: 2px solid $ink;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.post-title {
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0.85rem 0 0.65rem;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $pixel;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: $muted;
+  margin: 0;
+}
+
+.post-content {
+  font-size: 1.06rem;
+  line-height: 1.8;
+  max-width: 66ch;
+}
+
+.post-content p {
+  margin-bottom: 1.35rem;
+}
+
+.post-content h2 {
+  font-size: 1.5rem;
+  margin: 2.5rem 0 0.9rem;
+  border-left: 6px solid $accent;
+  padding-left: 0.75rem;
+}
+
+.post-content h3 {
+  font-size: 1.2rem;
+  margin: 1.9rem 0 0.65rem;
+}
+
+.post-content blockquote {
+  border-left: 4px solid $accent;
+  background: $paper-soft;
+  padding: 0.8rem 1rem;
+  margin: 1.5rem 0;
+  color: $ink;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.post-content code {
+  font-family: $mono;
+  font-size: 0.88em;
+  background: $paper-soft;
+  border: 1px solid $border-dim;
+  padding: 1px 5px;
+}
+
+.post-content pre {
+  font-family: $mono;
+  font-size: 0.88rem;
+  background: $ink;
+  color: $paper;
+  border: 2px solid $ink;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+}
+
+.post-content pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.post-content hr {
+  border: 0;
+  border-top: 2px solid $ink;
+  margin: 2.25rem 0;
+}
+
+// ---------- Responsive ----------
+@media (max-width: 720px) {
+  .site-header .wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .site-title,
+  .site-title:visited {
+    font-size: 1.25rem;
+  }
+
+  .site-nav .page-link {
+    font-size: 0.74rem;
+    padding: 5px 8px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    padding: 1.4rem;
+    gap: 1.4rem;
+  }
+
+  .portrait {
+    width: 144px;
+  }
+
+  .post-grid--two,
+  .post-grid--three {
+    grid-template-columns: 1fr;
+  }
+
+  .subscribe {
+    padding: 1.15rem;
+  }
+
+  .subscribe-form {
+    flex-direction: column;
+  }
+
+  .subscribe-form .btn-pixel {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .post {
+    padding: 1.35rem 1.2rem;
+  }
+}
