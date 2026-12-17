@@ -4,15 +4,16 @@
 
 // ---------- Palette & Fonts ----------
 :root {
-  --blue:   #2440FF;
-  --pink:   #FF3D9A;
-  --lime:   #C8FF2E;
-  --yellow: #FFC400;
-  --orange: #FF5A1F;
-  --ink:    #0A0A0A;
-  --paper:  #F7F3EA;
-  --white:  #FFFFFF;
-  --muted:  #46443E;
+  --blue:     #1964E8;
+  --pink:     #F2B5F5;
+  --green:    #0EB873;
+  --yellow:   #F5AD00;
+  --orange:   #FF5430;
+  --lilac:    #A78BFA;
+  --ink:      #0A0A0A;
+  --paper:    #F7F3EA;
+  --white:    #FFFFFF;
+  --muted:    #46443E;
 
   --pixel: 'Silkscreen', monospace;
   --sans:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -198,7 +199,7 @@ h1 {
 }
 
 .site-nav .page-link:hover {
-  background: var(--lime);
+  background: var(--pink);
   color: var(--ink);
   border-color: var(--ink);
 }
@@ -267,7 +268,7 @@ h1 {
 }
 
 .footer-links a:hover {
-  background: var(--lime);
+  background: var(--pink);
   color: var(--ink);
   border-color: var(--ink);
 }
@@ -311,7 +312,7 @@ h1 {
   transform: translate(4px, 4px);
   box-shadow: 2px 2px 0 var(--ink);
   background: var(--ink);
-  color: var(--lime);
+  color: var(--pink);
 }
 
 .btn-pixel:active {
@@ -380,22 +381,15 @@ h1 {
 
 .hero-media {
   flex: 0 0 auto;
-  padding: 14px;
-  border: 3px solid var(--ink);
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(rgba(36, 64, 255, 0.22) 1.5px, transparent 1.5px),
-    linear-gradient(135deg, rgba(36, 64, 255, 0.08) 0%, rgba(200, 255, 46, 0.14) 100%);
-  background-size: 10px 10px, 100% 100%;
-  box-shadow: 6px 6px 0 var(--ink);
 }
 
 .portrait {
   display: block;
-  width: 184px;
+  width: 196px;
   height: auto;
   image-rendering: pixelated;
   border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--blue);
   background: var(--white);
 }
 
@@ -407,7 +401,7 @@ h1 {
   margin-top: 2.75rem;
   margin-bottom: 2.75rem;
   background: var(--ink);
-  color: var(--lime);
+  color: var(--pink);
   border-top: 3px solid var(--ink);
   border-bottom: 3px solid var(--ink);
   overflow: hidden;
@@ -435,7 +429,7 @@ h1 {
   font-family: var(--pixel);
   font-size: 0.95rem;
   letter-spacing: 0.08em;
-  color: var(--lime);
+  color: var(--pink);
   white-space: nowrap;
   padding-right: 1.5rem;
 }
@@ -557,48 +551,42 @@ a.post-card:active {
   padding: 0.75rem 0.9rem;
 }
 
-// Cycle: blue, pink, lime, orange, yellow (pure CSS halftone + dithered gradients)
+// Two-tone geometric CSS patterns matching the RASTER/27 colour system
 .post-card:nth-child(5n + 1) .post-card-art {
-  background-color: var(--blue);
+  background-color: var(--pink);
   background-image:
-    radial-gradient(rgba(10, 10, 10, 0.28) 2px, transparent 2px),
-    radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(10, 10, 10, 0.2) 100%);
-  background-size: 12px 12px, 12px 12px, 100% 100%;
-  background-position: 0 0, 6px 6px, 0 0;
+    linear-gradient(to right, transparent 10px, var(--orange) 10px, var(--orange) 18px, transparent 18px),
+    linear-gradient(to bottom, transparent 10px, var(--orange) 10px, var(--orange) 18px, transparent 18px);
+  background-size: 28px 28px;
 }
 
 .post-card:nth-child(5n + 2) .post-card-art {
-  background-color: var(--pink);
+  background-color: var(--green);
   background-image:
-    radial-gradient(rgba(10, 10, 10, 0.24) 2.5px, transparent 2.5px),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 4px, transparent 4px 12px);
-  background-size: 14px 14px, 100% 100%;
+    linear-gradient(to right, var(--blue) 6px, transparent 6px),
+    linear-gradient(to bottom, var(--blue) 6px, transparent 6px);
+  background-size: 24px 24px;
 }
 
 .post-card:nth-child(5n + 3) .post-card-art {
-  background-color: var(--lime);
+  background-color: var(--yellow);
   background-image:
-    radial-gradient(rgba(10, 10, 10, 0.22) 2px, transparent 2px),
-    repeating-linear-gradient(90deg, rgba(10, 10, 10, 0.08) 0 2px, transparent 2px 8px);
-  background-size: 10px 10px, 100% 100%;
+    repeating-linear-gradient(90deg, var(--orange) 0 8px, transparent 8px 24px),
+    repeating-linear-gradient(0deg, transparent 0 12px, rgba(255, 84, 48, 0.45) 12px 20px);
 }
 
 .post-card:nth-child(5n + 4) .post-card-art {
-  background-color: var(--orange);
+  background-color: var(--lilac);
   background-image:
-    radial-gradient(rgba(10, 10, 10, 0.24) 2px, transparent 2px),
-    radial-gradient(rgba(247, 243, 234, 0.22) 1.5px, transparent 1.5px);
-  background-size: 12px 12px, 12px 12px;
-  background-position: 0 0, 6px 6px;
+    repeating-conic-gradient(var(--blue) 0% 25%, transparent 0% 50%);
+  background-size: 24px 24px;
 }
 
 .post-card:nth-child(5n + 5) .post-card-art {
-  background-color: var(--yellow);
+  background-color: var(--blue);
   background-image:
-    radial-gradient(rgba(10, 10, 10, 0.2) 2px, transparent 2px),
-    linear-gradient(180deg, transparent 40%, rgba(10, 10, 10, 0.14) 100%);
-  background-size: 10px 10px, 100% 100%;
+    radial-gradient(var(--pink) 2.5px, transparent 2.5px);
+  background-size: 14px 14px;
 }
 
 .post-card-tag {
@@ -669,11 +657,11 @@ a.post-card:active {
 .empty-card-art {
   height: 96px;
   border-bottom: 3px solid var(--ink);
-  background-color: var(--lime);
+  background-color: var(--green);
   background-image:
-    radial-gradient(rgba(10, 10, 10, 0.22) 2px, transparent 2px),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(10, 10, 10, 0.1) 100%);
-  background-size: 10px 10px, 100% 100%;
+    linear-gradient(to right, var(--blue) 6px, transparent 6px),
+    linear-gradient(to bottom, var(--blue) 6px, transparent 6px);
+  background-size: 24px 24px;
 }
 
 .empty-card-body {
@@ -909,7 +897,7 @@ a.post-card:active {
   font-family: var(--mono);
   font-size: 0.88rem;
   background: var(--ink);
-  color: var(--lime);
+  color: var(--pink);
   border: 3px solid var(--ink);
   padding: 1rem 1.15rem;
   overflow-x: auto;
