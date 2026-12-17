@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fysaio.github.io/sitemap.xml

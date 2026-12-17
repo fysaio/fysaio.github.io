@@ -1,5 +1,33 @@
 title: fysaio
 author: Praise Oluwafisayo Omosanya
 description: Technologist. Building in public and writing about Africa's digital economy.
-header_pages: []
+url: https://fysaio.github.io
+baseurl: ""
+
+header_pages:
+  - writing.md
+  - projects.md
+
 theme: minima
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+twitter:
+  username: fysaio
+  card: summary_large_image
+
+social:
+  name: Praise Oluwafisayo Omosanya
+  links:
+    - https://x.com/fysaio
+    - https://github.com/fysaio
+    - https://instagram.com/fysaioo
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-default.png

@@ -2,45 +2,54 @@
 layout: default
 ---
 
-<div class="hero">
+<section class="hero">
   <div class="hero-text">
     <span class="tag">TECHNOLOGIST</span>
     <h1>Praise Oluwafisayo Omosanya</h1>
-    <p>Building in public and writing about where Africa's digital economy should go.</p>
+    <p class="hero-bio">Nigerian technologist building open-source software in public and writing about policy, systems, and where Africa's digital economy should go.</p>
+    <div class="hero-actions">
+      <a class="btn-pixel" href="{{ '/writing/' | relative_url }}">Read writing &rarr;</a>
+      <a class="btn-pixel btn-secondary" href="{{ '/projects/' | relative_url }}">Projects</a>
+    </div>
   </div>
-  <img class="portrait" src="/assets/me.png" alt="Praise Oluwafisayo Omosanya">
-</div>
+  <div class="hero-media">
+    <img class="portrait" src="{{ '/assets/me.png' | relative_url }}" alt="Praise Oluwafisayo Omosanya">
+  </div>
+</section>
 
-<div class="cards">
-  <a class="card" href="/projects/"><div class="art"></div><h2>Projects</h2><p>The things I've built, in public.</p></a>
-  <a class="card" href="/writing/"><div class="art"></div><h2>Writing</h2><p>Notes and essays on Africa's digital economy.</p></a>
-</div>
-
-<div class="section-label">About</div>
-<p class="intro">I'm a Nigerian technologist. I build software, I write about how Africa's digital economy should be run, and I do both in public. This site is where the code, the notes and the plans live.</p>
-
-<div class="section-label">What I'm doing now</div>
-<div class="steps">
-  <div class="step"><div class="big-number">01</div><h3>Reading</h3><p>A 30-step study plan on Africa's digital economy. Every step ends with something I write.</p></div>
-  <div class="step"><div class="big-number">02</div><h3>Building</h3><p>Open source projects, built in public.</p></div>
-  <div class="step"><div class="big-number">03</div><h3>Writing</h3><p>Notes and essays on policy, systems and where the digital economy is going.</p></div>
-</div>
-
-<div class="section-label">Latest writing</div>
-{% for post in site.posts limit:3 %}
-<a class="snippet" href="{{ post.url }}">
-  <span class="snippet-date">{{ post.date | date: "%d %b %Y" }}</span><br>
-  <span class="snippet-title">{{ post.title }}</span>
-  <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 28 }}</p>
-</a>
+{% assign visible_posts = "" | split: "" %}
+{% for post in site.posts %}
+  {% unless post.title == "First post" or post.content contains "your text here" %}
+    {% assign visible_posts = visible_posts | push: post %}
+  {% endunless %}
 {% endfor %}
-<a class="more" href="/writing/">All writing &rarr;</a>
 
-<div class="section-label">Elsewhere</div>
-<div class="elsewhere">
-  <a href="https://x.com/fysaio">X @fysaio</a>
-  <a href="https://github.com/fysaio">GitHub</a>
-  <a href="/feed.xml">RSS</a>
-</div>
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-label">Latest writing</h2>
+    <a class="section-more" href="{{ '/writing/' | relative_url }}">All writing &rarr;</a>
+  </div>
+  {% if visible_posts.size == 0 %}
+    <div class="empty-card">
+      <div class="empty-card-art" aria-hidden="true"></div>
+      <div class="empty-card-body">
+        <h3>First essays in progress</h3>
+        <p>Notes and essays on Africa's digital economy will appear here soon.</p>
+      </div>
+    </div>
+  {% else %}
+    {% assign grid_mod = "post-grid--three" %}
+    {% if visible_posts.size == 1 %}
+      {% assign grid_mod = "post-grid--single" %}
+    {% elsif visible_posts.size == 2 %}
+      {% assign grid_mod = "post-grid--two" %}
+    {% endif %}
+    <div class="post-grid {{ grid_mod }}">
+      {% for post in visible_posts limit:3 %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
 
 {% include subscribe.html %}
