@@ -55,9 +55,9 @@
     if (group) {
       var siblings = Array.prototype.slice.call(group.querySelectorAll("[data-reveal]"));
       var pos = siblings.indexOf(el);
-      el.style.transitionDelay = (pos * 60) + "ms";
+      el.style.transitionDelay = (pos * 35) + "ms";
     } else {
-      el.style.transitionDelay = (Math.min(idx, 4) * 60) + "ms";
+      el.style.transitionDelay = (Math.min(idx, 4) * 35) + "ms";
     }
   });
 

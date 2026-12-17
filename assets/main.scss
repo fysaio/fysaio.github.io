@@ -78,21 +78,19 @@ a:visited {
 
 a:hover {
   color: var(--ink);
+  text-decoration: none;
 }
 
 .post-content a,
 .page-lead a,
 .empty-card-body a,
-.section-more,
-.back-link,
-.footer-links a {
+.back-link {
   display: inline-block;
 }
 
 .post-content a::after,
 .page-lead a::after,
 .empty-card-body a::after,
-.section-more::after,
 .back-link::after {
   content: "";
   position: absolute;
@@ -103,13 +101,12 @@ a:hover {
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.18s steps(5, end);
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .post-content a:hover::after,
 .page-lead a:hover::after,
 .empty-card-body a:hover::after,
-.section-more:hover::after,
 .back-link:hover::after {
   transform: scaleX(1);
 }
@@ -136,7 +133,7 @@ h1 {
   border-bottom: 3px solid var(--ink);
   background: var(--white);
   min-height: 62px;
-  transition: box-shadow 0.15s steps(3, end);
+  transition: box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .site-header.is-scrolled {
@@ -301,7 +298,7 @@ h1 {
   color: var(--white);
   border: 3px solid var(--ink);
   box-shadow: 6px 6px 0 var(--ink);
-  transition: transform 0.1s steps(2, end), box-shadow 0.1s steps(2, end), background-color 0.1s ease;
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.12s ease;
 }
 
 .btn-pixel:visited {
@@ -417,7 +414,7 @@ h1 {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-scroll 26s linear infinite;
+  animation: marquee-scroll 18s linear infinite;
 }
 
 .marquee:hover .marquee-track,
@@ -519,7 +516,7 @@ a.post-card {
   box-shadow: 6px 6px 0 var(--ink);
   text-decoration: none;
   color: var(--ink);
-  transition: transform 0.1s steps(2, end), box-shadow 0.1s steps(2, end);
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
   overflow: hidden;
 }
 
@@ -775,7 +772,7 @@ a.post-card:active {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  transition: transform 0.1s steps(2, end), box-shadow 0.1s steps(2, end), background-color 0.1s ease !important;
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.12s ease !important;
 }
 
 .subscribe-embed .formkit-submit > span {
@@ -920,7 +917,7 @@ a.post-card:active {
 @keyframes hero-step-in {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -931,7 +928,7 @@ a.post-card:active {
 @keyframes portrait-scan-in {
   from {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateX(-8px);
   }
   to {
     opacity: 1;
@@ -942,22 +939,22 @@ a.post-card:active {
 @media (prefers-reduced-motion: no-preference) {
   html.js .hero-line {
     opacity: 0;
-    animation: hero-step-in 0.34s steps(5, end) forwards;
+    animation: hero-step-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   }
-  html.js .hero-line-1 { animation-delay: 0.04s; }
-  html.js .hero-line-2 { animation-delay: 0.12s; }
-  html.js .hero-line-3 { animation-delay: 0.2s; }
-  html.js .hero-line-4 { animation-delay: 0.28s; }
+  html.js .hero-line-1 { animation-delay: 0.02s; }
+  html.js .hero-line-2 { animation-delay: 0.06s; }
+  html.js .hero-line-3 { animation-delay: 0.1s; }
+  html.js .hero-line-4 { animation-delay: 0.14s; }
 
   html.js .portrait {
     opacity: 0;
-    animation: portrait-scan-in 0.4s steps(8, end) 0.16s forwards;
+    animation: portrait-scan-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s forwards;
   }
 
   html.js [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.36s steps(6, end), transform 0.36s steps(6, end);
+    transform: translateY(12px);
+    transition: opacity 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   html.js [data-reveal].is-revealed {
