@@ -580,35 +580,48 @@ a.post-card:hover {
   background: transparent !important;
   border: 0 !important;
   padding: 0 !important;
+  margin: 0 !important;
   max-width: 100% !important;
   box-shadow: none !important;
+}
+
+.subscribe-embed [data-style="minimal"] {
+  padding: 0 !important;
 }
 
 .subscribe-embed .formkit-fields {
   display: flex !important;
   gap: 0.65rem !important;
   flex-wrap: wrap !important;
+  align-items: stretch !important;
   margin: 0 !important;
+  padding: 0 !important;
 }
 
 .subscribe-embed .formkit-field {
   flex: 1 1 220px !important;
   margin: 0 !important;
+  padding: 0 !important;
 }
 
 .subscribe-embed .formkit-input {
   width: 100% !important;
+  height: 44px !important;
   border: 2px solid $ink !important;
   border-radius: 0 !important;
   background: $paper !important;
   color: $ink !important;
   font-family: $sans !important;
   font-size: 0.96rem !important;
-  padding: 9px 12px !important;
+  padding: 8px 12px !important;
   line-height: 1.4 !important;
+  margin: 0 !important;
 }
 
 .subscribe-embed .formkit-submit {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 44px !important;
   border: 2px solid $ink !important;
   border-radius: 0 !important;
   background: $ink !important;
@@ -617,10 +630,19 @@ a.post-card:hover {
   font-size: 0.82rem !important;
   text-transform: uppercase !important;
   letter-spacing: 0.04em !important;
-  padding: 9px 16px !important;
+  padding: 0 18px !important;
   box-shadow: 3px 3px 0 $accent !important;
   margin: 0 !important;
   cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.subscribe-embed .formkit-submit > span {
+  font-family: $pixel !important;
+  font-size: 0.82rem !important;
+  padding: 0 !important;
 }
 
 .subscribe-embed .formkit-submit:hover {
@@ -634,18 +656,9 @@ a.post-card:hover {
 }
 
 // ---------- Contact ----------
-.home-contact {
-  margin: 2rem 0 0;
-  font-size: 0.96rem;
-  color: $muted;
-}
-
-.home-contact strong {
-  font-family: $pixel;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  color: $ink;
-  margin-right: 0.35rem;
+.btn-icon {
+  display: block;
+  flex: 0 0 auto;
 }
 
 .contact-note {
@@ -804,9 +817,10 @@ a.post-card:hover {
     flex-direction: column;
   }
 
-  .subscribe-form .btn-pixel {
+  .subscribe-form .btn-pixel,
+  .subscribe-embed .formkit-submit {
     justify-content: center;
-    width: 100%;
+    width: 100% !important;
   }
 
   .post {

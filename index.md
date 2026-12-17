@@ -52,25 +52,4 @@ layout: default
   {% endif %}
 </section>
 
-<p class="home-contact">
-  <strong>Contact:</strong>
-  <a href="https://x.com/fysaio">X DMs</a>
-  <span aria-hidden="true">&middot;</span>
-  <a id="home-email-link" href="{{ '/contact/' | relative_url }}">Email</a>
-  <span aria-hidden="true">&middot;</span>
-  <a href="{{ '/contact/' | relative_url }}">Contact page</a>
-</p>
-
-<script>
-(function () {
-  var codes = [111,108,117,119,97,102,105,115,97,121,111,56,56,56,56,64,103,109,97,105,108,46,99,111,109];
-  var addr = String.fromCharCode.apply(null, codes);
-  var link = document.getElementById("home-email-link");
-  if (link) {
-    link.href = "mailto:" + addr;
-    link.textContent = addr;
-  }
-})();
-</script>
-
 {% include subscribe.html %}
