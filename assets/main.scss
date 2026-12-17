@@ -87,6 +87,12 @@ h1 {
   min-height: 58px;
 }
 
+.site-header .wrapper::before,
+.site-header .wrapper::after {
+  content: none;
+  display: none;
+}
+
 .site-title,
 .site-title:visited {
   font-family: $pixel;
@@ -585,8 +591,15 @@ a.post-card:hover {
   box-shadow: none !important;
 }
 
-.subscribe-embed [data-style="minimal"] {
+.subscribe-embed [data-style="minimal"],
+.subscribe-embed .formkit-form div {
   padding: 0 !important;
+  margin: 0 !important;
+}
+
+.subscribe-embed .formkit-alert-error:empty,
+.subscribe-embed .formkit-alert-success:empty {
+  display: none !important;
 }
 
 .subscribe-embed .formkit-fields {
