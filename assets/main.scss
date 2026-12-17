@@ -402,9 +402,8 @@ h1 {
 // ---------- Full-Width Ink Marquee Band ----------
 .ink-band {
   width: 100vw;
-  position: relative;
-  left: 50%;
-  margin-left: -50vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   margin-top: 2.75rem;
   margin-bottom: 2.75rem;
   background: var(--ink);
