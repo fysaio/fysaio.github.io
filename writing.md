@@ -18,7 +18,7 @@ permalink: /writing/
 </header>
 
 {% if visible_posts.size == 0 %}
-  <div class="empty-card">
+  <div class="empty-card" data-reveal>
     <div class="empty-card-art" aria-hidden="true"></div>
     <div class="empty-card-body">
       <h2>No posts yet</h2>
@@ -32,7 +32,7 @@ permalink: /writing/
   {% elsif visible_posts.size == 2 %}
     {% assign grid_mod = "post-grid--two" %}
   {% endif %}
-  <div class="post-grid {{ grid_mod }}">
+  <div class="post-grid {{ grid_mod }}" data-reveal-group>
     {% for post in visible_posts %}
       {% include post-card.html post=post %}
     {% endfor %}

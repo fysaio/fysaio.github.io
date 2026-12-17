@@ -10,7 +10,7 @@ permalink: /projects/
   <p class="page-lead">Software and experiments built in public. More coming soon.</p>
 </header>
 
-<div class="empty-card">
+<div class="empty-card" data-reveal>
   <div class="empty-card-art" aria-hidden="true"></div>
   <div class="empty-card-body">
     <h2>In progress</h2>

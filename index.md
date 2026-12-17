@@ -4,18 +4,29 @@ layout: default
 
 <section class="hero">
   <div class="hero-text">
-    <span class="tag">TECHNOLOGIST</span>
-    <h1>Praise Oluwafisayo Omosanya</h1>
-    <p class="hero-bio">Nigerian technologist building open-source software in public and writing about policy, systems, and where Africa's digital economy should go.</p>
-    <div class="hero-actions">
+    <span class="tag hero-line hero-line-1">TECHNOLOGIST</span>
+    <h1 class="hero-line hero-line-2">Praise Oluwafisayo Omosanya</h1>
+    <p class="hero-bio hero-line hero-line-3">Nigerian technologist building open-source software in public and writing about policy, systems, and where Africa's digital economy should go.</p>
+    <div class="hero-actions hero-line hero-line-4">
       <a class="btn-pixel" href="{{ '/writing/' | relative_url }}">Read writing &rarr;</a>
       <a class="btn-pixel btn-secondary" href="{{ '/projects/' | relative_url }}">Projects</a>
     </div>
   </div>
   <div class="hero-media">
-    <img class="portrait" src="{{ '/assets/me.png' | relative_url }}" alt="Praise Oluwafisayo Omosanya">
+    <img class="portrait" src="{{ '/assets/me.png' | relative_url }}" alt="Praise Oluwafisayo Omosanya" width="184" height="235" fetchpriority="high">
   </div>
 </section>
+
+<div class="ink-band" aria-label="Topics">
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">TECHNOLOGY / POLICY / SYSTEMS / AFRICA / BUILD IN PUBLIC /</span>
+      <span class="marquee-item" aria-hidden="true">TECHNOLOGY / POLICY / SYSTEMS / AFRICA / BUILD IN PUBLIC /</span>
+      <span class="marquee-item" aria-hidden="true">TECHNOLOGY / POLICY / SYSTEMS / AFRICA / BUILD IN PUBLIC /</span>
+      <span class="marquee-item" aria-hidden="true">TECHNOLOGY / POLICY / SYSTEMS / AFRICA / BUILD IN PUBLIC /</span>
+    </div>
+  </div>
+</div>
 
 {% assign visible_posts = "" | split: "" %}
 {% for post in site.posts %}
@@ -24,13 +35,13 @@ layout: default
   {% endunless %}
 {% endfor %}
 
-<section class="section">
-  <div class="section-head">
+<section class="section" data-reveal-group>
+  <div class="section-head" data-reveal>
     <h2 class="section-label">Latest writing</h2>
     <a class="section-more" href="{{ '/writing/' | relative_url }}">All writing &rarr;</a>
   </div>
   {% if visible_posts.size == 0 %}
-    <div class="empty-card">
+    <div class="empty-card" data-reveal>
       <div class="empty-card-art" aria-hidden="true"></div>
       <div class="empty-card-body">
         <h3>First essays in progress</h3>
@@ -52,4 +63,6 @@ layout: default
   {% endif %}
 </section>
 
-{% include subscribe.html %}
+<div data-reveal>
+  {% include subscribe.html %}
+</div>
