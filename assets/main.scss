@@ -6,149 +6,67 @@
 $blue:   #1F3FFF;
 $ink:    #0a0a0a;
 $paper:  #ffffff;
-$pink:   #F2A9F0;
+$pink:   #F0359A;
 $green:  #1DB37A;
 $yellow: #F5B400;
-$purple: #A78BFA;
+$purple: #8B5CF6;
 $orange: #FF5A36;
 
-$accent: $blue;   // main brand color
-
+$accent: $blue;   // main brand color. Try $orange or $pink here
 $pixel: 'Silkscreen', monospace;
 
 // ---------- Base ----------
-body {
-  font-family: 'Inter', sans-serif;
-  color: $ink;
-  background: $paper;
-  line-height: 1.6;
-}
-
+body { font-family: 'Inter', sans-serif; color: $ink; background: $paper; line-height: 1.6; }
 a { color: $accent; }
-a:hover { text-decoration: none; background: $accent; color: $paper; }
-
-h1, h2, h3 {
-  font-family: 'Inter', sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: $ink;
-}
-
+a:hover { text-decoration: none; background: $ink; color: $paper; }
+h1, h2, h3 { font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: -0.02em; color: $ink; }
 h1 { font-size: 2.4rem; line-height: 1.1; margin: 0.5rem 0 1rem; }
 
-// ---------- Header ----------
-.site-header {
-  border-top: 8px solid $accent;
-  border-bottom: 3px solid $ink;
-  background: $paper;
+// ---------- Header and footer ----------
+.site-header { border-top: 8px solid $accent; border-bottom: 3px solid $ink; background: $paper; }
+.site-title, .site-title:visited {
+  font-family: $pixel; font-weight: 700; font-size: 1.6rem; letter-spacing: 0.04em;
+  color: $accent; text-transform: lowercase;
 }
-
-.site-title,
-.site-title:visited {
-  font-family: $pixel;
-  font-weight: 700;
-  font-size: 1.6rem;
-  letter-spacing: 0.04em;
-  color: $accent;
-  text-transform: lowercase;
-}
-
-.site-nav .page-link {
-  font-family: $pixel;
-  text-transform: uppercase;
-  font-size: 0.9rem;
-  color: $ink;
-  margin-left: 14px;
-}
+.site-nav .page-link { font-family: $pixel; text-transform: uppercase; font-size: 0.9rem; color: $ink; margin-left: 14px; }
 .site-nav .page-link:hover { background: $accent; color: $paper; }
+.site-footer { border-top: 3px solid $ink; font-family: $pixel; font-size: 0.8rem; }
 
-// ---------- Footer ----------
-.site-footer {
-  border-top: 3px solid $ink;
-  font-family: $pixel;
-  font-size: 0.8rem;
-}
-
-// ---------- Tag chip ----------
+// ---------- Small parts ----------
 .tag {
-  display: inline-block;
-  font-family: $pixel;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  padding: 4px 10px;
-  background: $accent;
-  color: $paper;
-  border: 2px solid $ink;
+  display: inline-block; font-family: $pixel; font-size: 0.75rem; letter-spacing: 0.08em;
+  padding: 4px 10px; background: $accent; color: $paper; border: 2px solid $ink;
 }
-
-// ---------- Utilities ----------
 .rule { border: 0; border-top: 3px solid $ink; margin: 2rem 0; }
-
-.big-number {
-  font-family: $pixel;
-  font-weight: 700;
-  font-size: 4rem;
-  line-height: 1;
-  color: $accent;
+.big-number { font-family: $pixel; font-weight: 700; font-size: 3.2rem; line-height: 1; color: $accent; }
+.section-label {
+  font-family: $pixel; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em;
+  border-bottom: 3px solid $ink; padding-bottom: 0.4rem; margin: 3rem 0 1.25rem;
 }
 
-// ---------- Homepage hero ----------
-.hero {
-  display: flex;
-  gap: 2rem;
-  align-items: center;
-  margin: 2rem 0;
-  flex-wrap: wrap;
-}
+// ---------- Hero ----------
+.hero { display: flex; gap: 2rem; align-items: center; margin: 2rem 0; flex-wrap: wrap; }
 .hero-text { flex: 1 1 280px; }
-.portrait {
-  width: 220px;
-  image-rendering: pixelated;
-  border: 3px solid $ink;
-  box-shadow: 8px 8px 0 $accent;
-}
+.portrait { width: 220px; image-rendering: pixelated; border: 3px solid $ink; box-shadow: 8px 8px 0 $accent; background: #fff; }
+.intro { font-size: 1.15rem; max-width: 640px; }
 
 // ---------- Cards ----------
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
-  margin: 2rem 0;
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
+.card, a.card {
+  display: block; border: 3px solid $ink; background: #fff; box-shadow: 6px 6px 0 $ink;
+  text-decoration: none; color: $ink; transition: transform 0.1s, box-shadow 0.1s;
 }
-
-.card,
-a.card {
-  display: block;
-  border: 3px solid $ink;
-  background: $paper;
-  box-shadow: 6px 6px 0 $ink;
-  text-decoration: none;
-  color: $ink;
-  transition: transform 0.1s, box-shadow 0.1s;
-}
-.card:hover,
-a.card:hover {
-  transform: translate(3px, 3px);
-  box-shadow: 3px 3px 0 $ink;
-  background: $paper;
-  color: $ink;
-}
-
+.card:hover, a.card:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 $ink; background: #fff; color: $ink; }
 .card .art {
-  height: 110px;
-  border-bottom: 3px solid $ink;
-  background-color: $accent;
+  height: 110px; border-bottom: 3px solid $ink; background-color: $accent;
   background-image:
-    linear-gradient(45deg, rgba(255,255,255,.35) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.35) 75%),
-    linear-gradient(45deg, rgba(255,255,255,.35) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.35) 75%);
+    linear-gradient(45deg, rgba(0,0,0,.16) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.16) 75%),
+    linear-gradient(45deg, rgba(0,0,0,.16) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.16) 75%);
   background-size: 20px 20px;
   background-position: 0 0, 10px 10px;
 }
-
 .card h2 { font-size: 1.3rem; margin: 0.8rem 1rem 0.2rem; }
-.card p  { margin: 0 1rem 1rem; font-size: 0.95rem; }
-
-// Card art colors: change the order or colors here
+.card p { margin: 0 1rem 1rem; font-size: 0.95rem; }
 .card:nth-child(1) .art { background-color: $blue; }
 .card:nth-child(2) .art { background-color: $pink; }
 .card:nth-child(3) .art { background-color: $green; }
@@ -156,33 +74,56 @@ a.card:hover {
 .card:nth-child(5) .art { background-color: $purple; }
 .card:nth-child(6) .art { background-color: $orange; }
 
-// ---------- Writing list ----------
-.post-row {
-  display: flex;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 2px solid $ink;
-  text-decoration: none;
-  color: $ink;
+// ---------- "What I'm doing" steps ----------
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; }
+.step { border-top: 3px solid $ink; padding-top: 0.75rem; }
+.step h3 { margin: 0.5rem 0 0.25rem; font-size: 1.15rem; }
+.step p { margin: 0; font-size: 0.95rem; }
+
+// ---------- Latest writing snippets ----------
+.snippet { display: block; padding: 1rem 0; border-bottom: 2px dashed $ink; text-decoration: none; color: $ink; }
+.snippet:hover { background: transparent; color: $ink; }
+.snippet:hover .snippet-title { background: $accent; color: $paper; }
+.snippet-date { font-family: $pixel; font-size: 0.8rem; text-transform: uppercase; }
+.snippet-title { display: inline; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+.snippet p { margin: 0.4rem 0 0; }
+.more { display: inline-block; margin-top: 1rem; font-family: $pixel; text-transform: uppercase; font-size: 0.85rem; }
+
+// ---------- Writing page list ----------
+.wr-row { display: flex; gap: 1rem; padding: 0.9rem 0; border-bottom: 2px solid $ink; text-decoration: none; color: $ink; }
+.wr-row:hover { background: $accent; color: $paper; }
+.wr-date { font-family: $pixel; min-width: 8.5rem; font-size: 0.85rem; text-transform: uppercase; }
+.wr-title { font-weight: 800; font-size: 1.1rem; }
+
+// ---------- Elsewhere links ----------
+.elsewhere { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.elsewhere a {
+  font-family: $pixel; text-transform: uppercase; font-size: 0.85rem; text-decoration: none;
+  color: $ink; border: 3px solid $ink; padding: 6px 12px; box-shadow: 4px 4px 0 $ink; background: #fff;
 }
-.post-row:hover { background: $accent; color: $paper; }
-.post-date { font-family: $pixel; min-width: 8rem; font-size: 0.85rem; }
-.post-title { font-weight: 600; }
+.elsewhere a:hover { background: $accent; color: $paper; }
 
 // ---------- Subscribe box ----------
-.subscribe {
-  border: 3px solid $ink;
-  padding: 1.25rem;
-  margin: 2rem 0;
-  background: $yellow;
-  box-shadow: 6px 6px 0 $ink;
-}
+.subscribe { border: 3px solid $ink; padding: 1.25rem 1.5rem; margin: 3rem 0; background: $yellow; box-shadow: 6px 6px 0 $ink; }
 .subscribe h2 { margin-top: 0; font-size: 1.3rem; }
+.subscribe p { margin: 0 0 0.75rem; }
+.subscribe a { color: $ink; }
+.subscribe input[type=email], .subscribe input[type=text] {
+  border: 3px solid $ink; padding: 10px; font-size: 1rem; background: #fff; max-width: 100%;
+}
+.subscribe button, .subscribe input[type=submit] {
+  border: 3px solid $ink; background: $ink; color: #fff; font-family: $pixel; text-transform: uppercase;
+  padding: 10px 16px; font-size: 0.9rem; cursor: pointer;
+}
 
 // ---------- Post pages ----------
-.post-title, .post-content h2 { color: $ink; }
-.post-content blockquote {
-  border-left: 6px solid $accent;
-  padding-left: 1rem;
-  color: $ink;
-}
+.post-header { border-bottom: 3px solid $ink; padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.post-title { font-size: 2.6rem; line-height: 1.05; letter-spacing: -0.03em; margin: 0.9rem 0 0.8rem; }
+.post-meta { font-family: $pixel; font-size: 0.85rem; text-transform: uppercase; color: $ink; margin: 0; }
+.post-content { font-size: 1.12rem; line-height: 1.8; max-width: 680px; }
+.post-content p { margin-bottom: 1.4rem; }
+.post-content h2 { font-size: 1.6rem; margin: 2.75rem 0 1rem; border-left: 10px solid $accent; padding-left: 0.75rem; }
+.post-content h3 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+.post-content blockquote { border-left: 6px solid $accent; padding-left: 1rem; color: $ink; font-style: normal; font-weight: 600; }
+.post-content hr { border: 0; border-top: 3px solid $ink; margin: 2.5rem 0; }
+.back-link { display: inline-block; margin-bottom: 1rem; font-family: $pixel; text-transform: uppercase; font-size: 0.85rem; }
