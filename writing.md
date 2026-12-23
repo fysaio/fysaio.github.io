@@ -11,9 +11,14 @@ permalink: /writing/
   {% endunless %}
 {% endfor %}
 
-<header class="page-head">
+<header class="folder-card page-head">
+  <span class="folder-corner folder-corner--tl" aria-hidden="true"></span>
+  <span class="folder-corner folder-corner--tr" aria-hidden="true"></span>
+  <span class="folder-corner folder-corner--bl" aria-hidden="true"></span>
+  <span class="folder-corner folder-corner--br" aria-hidden="true"></span>
+  <span class="tape-strip tape-strip--tr" aria-hidden="true"></span>
   <span class="tag">{{ visible_posts | size }} {% if visible_posts.size == 1 %}POST{% else %}POSTS{% endif %}</span>
-  <h1>Writing</h1>
+  <h1><mark class="hl-green">Writing</mark></h1>
   <p class="page-lead">Short, direct essays on technology, policy and Africa's digital economy. I take a position and say why.</p>
 </header>
 

@@ -4,30 +4,34 @@
 
 // ---------- Palette & Fonts ----------
 :root {
-  --blue:     #1964E8;
-  --pink:     #F2B5F5;
-  --green:    #0EB873;
-  --yellow:   #F5AD00;
-  --orange:   #FF5430;
-  --lilac:    #A78BFA;
-  --ink:      #0A0A0A;
-  --paper:    #F7F3EA;
-  --white:    #FFFFFF;
-  --muted:    #46443E;
+  --blue:        #1D6AE5;
+  --blue-dark:   #1248A3;
+  --cream:       #F5F0E3;
+  --cream-skirt: #D6CEB8;
+  --yellow:      #F4BE1E;
+  --yellow-skirt:#C4930A;
+  --orange:      #FF5E2B;
+  --orange-skirt:#C63D12;
+  --lilac:       #D4B3FA;
+  --pink:        #F97B9B;
+  --green:       #268F59;
+  --hl-green:    #7CF387;
+  --ink:         #141414;
+  --muted:       #484640;
+  --white:       #FFFFFF;
 
-  --pixel: 'Silkscreen', monospace;
   --sans:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --mono:  'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-// ---------- Base & Smooth Anchor Scroll ----------
+// ---------- Base & Ruled Blue Notebook Background ----------
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 78px;
+  scroll-padding-top: 84px;
   overflow-x: clip;
 }
 
@@ -35,22 +39,28 @@ body {
   position: relative;
   font-family: var(--sans);
   color: var(--ink);
-  background-color: var(--paper);
-  background-image: radial-gradient(rgba(10, 10, 10, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-color: var(--blue);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      rgba(255, 255, 255, 0.16) 27px,
+      rgba(255, 255, 255, 0.16) 28px
+    );
   line-height: 1.65;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-// Film grain overlay
+// Subtle paper grain overlay
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.07;
+  opacity: 0.065;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
@@ -62,18 +72,16 @@ body::before {
 }
 
 .page-content {
-  padding: 2rem 0 2.5rem;
+  padding: 2.25rem 0 3rem;
 }
 
-// ---------- Links with Left-to-Right Underline Sweep ----------
 a {
-  color: var(--blue);
+  color: var(--blue-dark);
   text-decoration: none;
-  position: relative;
 }
 
 a:visited {
-  color: var(--blue);
+  color: var(--blue-dark);
 }
 
 a:hover {
@@ -81,70 +89,46 @@ a:hover {
   text-decoration: none;
 }
 
-.post-content a,
-.page-lead a,
-.empty-card-body a,
-.back-link {
-  display: inline-block;
-}
-
-.post-content a::after,
-.page-lead a::after,
-.empty-card-body a::after,
-.back-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.post-content a:hover::after,
-.page-lead a:hover::after,
-.empty-card-body a:hover::after,
-.back-link:hover::after {
-  transform: scaleX(1);
-}
-
 h1, h2, h3, h4 {
   font-family: var(--sans);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
 h1 {
-  font-size: clamp(1.9rem, 4vw, 2.55rem);
-  line-height: 1.08;
-  margin: 0.6rem 0 0.85rem;
+  font-size: clamp(2rem, 4.4vw, 2.75rem);
+  line-height: 1.06;
+  margin: 0.65rem 0 0.9rem;
 }
 
-// ---------- Sticky Header & Scroll Shadow ----------
+// Green marker highlight
+mark.hl-green {
+  background: linear-gradient(180deg, transparent 12%, var(--hl-green) 12%, var(--hl-green) 92%, transparent 92%);
+  color: var(--ink);
+  padding: 0 4px;
+}
+
+// ---------- Sticky Header ----------
 .site-header {
   position: sticky;
   top: 0;
   z-index: 200;
-  border-top: 4px solid var(--blue);
   border-bottom: 1.5px solid var(--ink);
-  background: var(--white);
-  min-height: 58px;
+  background: var(--cream);
+  min-height: 64px;
   transition: box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 3px 0 var(--ink);
+  box-shadow: 0 4px 0 rgba(20, 20, 20, 0.25);
 }
 
 .site-header .wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 58px;
+  min-height: 62px;
 }
 
 .site-header .wrapper::before,
@@ -153,27 +137,10 @@ h1 {
   display: none;
 }
 
-.site-title,
-.site-title:visited {
-  font-family: var(--pixel);
-  font-weight: 700;
-  font-size: 1.45rem;
-  letter-spacing: 0.03em;
-  color: var(--blue);
-  text-transform: lowercase;
-  line-height: 1;
-  text-decoration: none;
-  padding: 4px 0;
-}
-
-.site-title:hover {
-  color: var(--ink);
-}
-
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.55rem;
   line-height: 1;
   float: none;
   position: static;
@@ -182,47 +149,27 @@ h1 {
 }
 
 .site-nav .page-link {
-  font-family: var(--pixel);
-  text-transform: uppercase;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  color: var(--ink);
   margin-left: 0;
-  padding: 6px 10px;
-  border: 1.5px solid transparent;
-  text-decoration: none;
-  display: inline-block;
+  padding: 0;
+  border: 0;
   line-height: 1;
 }
 
-.site-nav .page-link:hover {
-  background: var(--pink);
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-.site-nav .page-link.is-active {
-  border-color: var(--ink);
-  background: var(--blue);
-  color: var(--white);
-}
-
-// ---------- Reading Progress Bar (Post Pages) ----------
+// ---------- Reading Progress Bar ----------
 .reading-progress {
   position: fixed;
-  top: 62px;
+  top: 64px;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 4px;
   z-index: 199;
   pointer-events: none;
-  background: transparent;
 }
 
 .reading-progress-bar {
   width: 100%;
   height: 100%;
-  background: var(--blue);
+  background: var(--hl-green);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -230,8 +177,8 @@ h1 {
 // ---------- Footer ----------
 .site-footer {
   border-top: 1.5px solid var(--ink);
-  background: var(--white);
-  padding: 1.2rem 0;
+  background: var(--cream);
+  padding: 1.25rem 0;
 }
 
 .footer-inner {
@@ -249,105 +196,114 @@ h1 {
 }
 
 .footer-copy {
-  font-family: var(--pixel);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
 .footer-links {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
 
-.footer-links a {
-  font-family: var(--pixel);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  color: var(--ink);
-  text-decoration: none;
-  padding: 4px 8px;
-  border: 1.5px solid transparent;
-}
-
-.footer-links a:hover {
-  background: var(--pink);
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-// ---------- Shared UI Primitives ----------
-.tag {
+// ---------- Clunky 3D Mechanical Keyboard Keys ----------
+.keycap,
+a.keycap,
+button.keycap {
+  position: relative;
   display: inline-block;
-  font-family: var(--pixel);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  background: var(--blue);
-  color: var(--white);
-  border: 1.5px solid var(--ink);
-  line-height: 1.3;
+  border: 0;
+  padding: 0 0 6px 0;
+  background: var(--cream-skirt);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1.5px var(--ink), 0 3px 0 rgba(20, 20, 20, 0.22);
+  text-decoration: none;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), padding-bottom 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.btn-pixel {
+.keycap-face {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  font-family: var(--pixel);
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  padding: 8px 13px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.keycap:hover,
+a.keycap:hover,
+button.keycap:hover {
+  transform: translateY(2px);
+  padding-bottom: 4px;
+  box-shadow: 0 0 0 1.5px var(--ink), 0 1px 0 rgba(20, 20, 20, 0.2);
+}
+
+.keycap:active,
+a.keycap:active,
+button.keycap:active {
+  transform: translateY(5px);
+  padding-bottom: 1px;
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+// Keycap color variants
+.keycap--orange {
+  background: var(--orange-skirt);
+}
+.keycap--orange .keycap-face {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.keycap--blue {
+  background: var(--blue-dark);
+}
+.keycap--blue .keycap-face {
   background: var(--blue);
   color: var(--white);
-  border: 1.5px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.12s ease;
 }
 
-.btn-pixel:visited {
-  color: var(--white);
+.keycap--yellow {
+  background: var(--yellow-skirt);
 }
-
-.btn-pixel:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
-  background: var(--ink);
-  color: var(--pink);
-}
-
-.btn-pixel:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--ink);
-}
-
-.btn-pixel.btn-secondary {
-  background: var(--white);
-  color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.btn-pixel.btn-secondary:visited {
-  color: var(--ink);
-}
-
-.btn-pixel.btn-secondary:hover {
+.keycap--yellow .keycap-face {
   background: var(--yellow);
   color: var(--ink);
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
 }
 
-.btn-pixel.btn-secondary:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--ink);
+.keycap--sm {
+  padding-bottom: 4px;
+  border-radius: 8px;
+}
+.keycap--sm .keycap-face {
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  border-radius: 7px;
+}
+.keycap--sm:hover {
+  transform: translateY(1.5px);
+  padding-bottom: 2.5px;
+}
+.keycap--sm:active {
+  transform: translateY(3px);
+  padding-bottom: 1px;
 }
 
-.btn-pixel.btn-large {
-  font-size: 0.9rem;
-  padding: 11px 18px;
+.keycap--lg .keycap-face {
+  padding: 13px 22px;
+  font-size: 0.98rem;
 }
 
 .btn-icon {
@@ -355,96 +311,165 @@ h1 {
   flex: 0 0 auto;
 }
 
+// ---------- Keyboard Tray (5-key cluster like reference) ----------
+.keytray {
+  position: relative;
+  margin: 1.75rem 0 2.5rem;
+  padding: 18px 20px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 6px 0 var(--cream-skirt), 0 7.5px 0 var(--ink);
+}
+
+.keytray-screw {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.25px solid var(--ink);
+  background: var(--cream-skirt);
+}
+.keytray-screw--tl { top: 8px; left: 8px; }
+.keytray-screw--tr { top: 8px; right: 8px; }
+.keytray-screw--bl { bottom: 8px; left: 8px; }
+.keytray-screw--br { bottom: 8px; right: 8px; }
+
+.keytray-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.keycap--tray {
+  flex: 1 1 140px;
+}
+.keycap--tray .keycap-face {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+// ---------- Manila Folder Card (Cream Cardstock + Tab + Vector Corners) ----------
+.folder-card {
+  position: relative;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  padding: 1.85rem 2rem;
+  margin-top: 22px;
+  box-shadow: 0 5px 0 rgba(20, 20, 20, 0.16);
+}
+
+// Folder tab on top-left
+.folder-card::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 24px;
+  width: 118px;
+  height: 18px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+// 4 corner vector anchor squares
+.folder-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  z-index: 2;
+}
+.folder-corner--tl { top: -5px; left: -5px; }
+.folder-corner--tr { top: -5px; right: -5px; }
+.folder-corner--bl { bottom: -5px; left: -5px; }
+.folder-corner--br { bottom: -5px; right: -5px; }
+
+// Masking tape strip
+.tape-strip {
+  position: absolute;
+  width: 68px;
+  height: 20px;
+  background: rgba(232, 221, 188, 0.88);
+  border-left: 1px dashed rgba(20, 20, 20, 0.18);
+  border-right: 1px dashed rgba(20, 20, 20, 0.18);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  z-index: 3;
+}
+.tape-strip--tr {
+  top: -10px;
+  right: 22px;
+  transform: rotate(18deg);
+}
+.tape-strip--portrait {
+  top: -9px;
+  left: -14px;
+  width: 54px;
+  height: 16px;
+  transform: rotate(-28deg);
+}
+
+// Lilac tag pill with left ink bar
+.tag {
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: var(--lilac);
+  color: var(--ink);
+  border-left: 4px solid var(--ink);
+  line-height: 1.25;
+}
+
 // ---------- Hero ----------
 .hero {
   display: flex;
-  gap: 2rem;
+  gap: 2.25rem;
   align-items: center;
-  padding: 1.6rem;
-  margin-bottom: 0;
-  background: var(--white);
-  border: 1.5px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .hero-text {
-  flex: 1 1 260px;
+  flex: 1 1 280px;
   min-width: 0;
-  max-width: 100%;
 }
 
 .hero-bio {
   font-size: 1.06rem;
   color: var(--muted);
   margin: 0 0 1.4rem;
-  max-width: 54ch;
+  max-width: 52ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.8rem;
   align-items: center;
 }
 
 .hero-media {
+  position: relative;
   flex: 0 0 auto;
 }
 
 .portrait {
   display: block;
-  width: 196px;
+  width: 190px;
   height: auto;
   image-rendering: pixelated;
   border: 1.5px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--blue);
+  box-shadow: 4px 4px 0 rgba(20, 20, 20, 0.2);
   background: var(--white);
-}
-
-// ---------- Full-Width Ink Marquee Band ----------
-.ink-band {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  margin-top: 2.25rem;
-  margin-bottom: 2.25rem;
-  background: var(--ink);
-  color: var(--pink);
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
-  overflow: hidden;
-  padding: 0.75rem 0;
-}
-
-.marquee {
-  width: 100%;
-  overflow: hidden;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: marquee-scroll 18s linear infinite;
-}
-
-.marquee:hover .marquee-track,
-.marquee-track.is-paused {
-  animation-play-state: paused;
-}
-
-.marquee-item {
-  font-family: var(--pixel);
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
-  color: var(--pink);
-  white-space: nowrap;
-  padding-right: 1.5rem;
-}
-
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
 }
 
 // ---------- Sections ----------
@@ -454,42 +479,29 @@ h1 {
 
 .section-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1.5px solid var(--ink);
-  padding-bottom: 0.45rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
 }
 
 .section-label {
-  font-family: var(--pixel);
-  font-size: 0.88rem;
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 0.9rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 5px 12px;
   margin: 0;
-}
-
-.section-more {
-  font-family: var(--pixel);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--blue);
-  padding-bottom: 2px;
 }
 
 // ---------- Page Headers ----------
 .page-head {
-  margin-bottom: 1.6rem;
-  padding-bottom: 1rem;
-  border-bottom: 1.5px solid var(--ink);
-}
-
-.page-head--plain {
-  border-bottom: 0;
-  padding-bottom: 0;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .page-lead {
@@ -499,11 +511,11 @@ h1 {
   max-width: 58ch;
 }
 
-// ---------- Dithered & Halftone Blog Card Grid ----------
+// ---------- Blog Card Grid ----------
 .post-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.4rem;
+  gap: 1.35rem;
 }
 
 .post-grid--single {
@@ -522,9 +534,9 @@ h1 {
 a.post-card {
   display: flex;
   flex-direction: column;
-  background: var(--white);
+  background: var(--cream);
   border: 1.5px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 0 5px 0 rgba(20, 20, 20, 0.18);
   text-decoration: none;
   color: var(--ink);
   transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -538,91 +550,73 @@ a.post-card:visited {
 
 .post-card:hover,
 a.post-card:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--ink);
-  background: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 rgba(20, 20, 20, 0.22);
   color: var(--ink);
-}
-
-.post-card:active,
-a.post-card:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--ink);
 }
 
 .post-card-art {
   position: relative;
-  height: 108px;
+  height: 104px;
   border-bottom: 1.5px solid var(--ink);
   display: flex;
   align-items: flex-end;
-  padding: 0.7rem 0.85rem;
+  padding: 0.7rem 0.9rem;
 }
 
-// Two-tone geometric CSS patterns matching the RASTER/27 colour system
 .post-card:nth-child(5n + 1) .post-card-art {
   background-color: var(--pink);
-  background-image:
-    linear-gradient(to right, transparent 10px, var(--orange) 10px, var(--orange) 18px, transparent 18px),
-    linear-gradient(to bottom, transparent 10px, var(--orange) 10px, var(--orange) 18px, transparent 18px);
-  background-size: 28px 28px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 18px, rgba(255, 255, 255, 0.22) 18px 19px);
 }
-
 .post-card:nth-child(5n + 2) .post-card-art {
   background-color: var(--green);
-  background-image:
-    linear-gradient(to right, var(--blue) 6px, transparent 6px),
-    linear-gradient(to bottom, var(--blue) 6px, transparent 6px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
 }
-
 .post-card:nth-child(5n + 3) .post-card-art {
   background-color: var(--yellow);
-  background-image:
-    repeating-linear-gradient(90deg, var(--orange) 0 8px, transparent 8px 24px),
-    repeating-linear-gradient(0deg, transparent 0 12px, rgba(255, 84, 48, 0.45) 12px 20px);
+  background-image: repeating-linear-gradient(90deg, rgba(20, 20, 20, 0.08) 0 12px, transparent 12px 24px);
 }
-
 .post-card:nth-child(5n + 4) .post-card-art {
   background-color: var(--lilac);
   background-image:
-    repeating-conic-gradient(var(--blue) 0% 25%, transparent 0% 50%);
-  background-size: 24px 24px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
-
 .post-card:nth-child(5n + 5) .post-card-art {
-  background-color: var(--blue);
-  background-image:
-    radial-gradient(var(--pink) 2.5px, transparent 2.5px);
+  background-color: var(--orange);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 2px, transparent 2px);
   background-size: 14px 14px;
 }
 
 .post-card-tag {
-  font-family: var(--pixel);
+  font-family: var(--sans);
+  font-weight: 800;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: var(--white);
+  background: var(--cream);
   color: var(--ink);
-  border: 1.5px solid var(--ink);
-  padding: 2px 7px;
-  box-shadow: 2px 2px 0 var(--ink);
+  border-left: 4px solid var(--ink);
+  padding: 3px 8px;
 }
 
 .post-card-body {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  padding: 1rem 1.1rem 1.1rem;
+  padding: 1rem 1.15rem 1.15rem;
 }
 
 .post-card-meta {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: var(--pixel);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--muted);
   margin-bottom: 0.45rem;
 }
@@ -634,7 +628,7 @@ a.post-card:active {
 }
 
 .post-card:hover .post-card-title {
-  color: var(--blue);
+  color: var(--blue-dark);
 }
 
 .post-card-excerpt {
@@ -646,60 +640,28 @@ a.post-card:active {
 }
 
 .post-card-read {
-  font-family: var(--pixel);
-  font-size: 0.78rem;
+  font-weight: 800;
+  font-size: 0.82rem;
   text-transform: uppercase;
-  color: var(--blue);
+  letter-spacing: 0.04em;
+  color: var(--blue-dark);
   align-self: flex-start;
 }
 
-// ---------- Empty / Placeholder Card ----------
-.empty-card {
-  background: var(--white);
-  border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
-  overflow: hidden;
-  max-width: 540px;
-}
-
-.empty-card-art {
-  height: 96px;
-  border-bottom: 3px solid var(--ink);
-  background-color: var(--green);
-  background-image:
-    linear-gradient(to right, var(--blue) 6px, transparent 6px),
-    linear-gradient(to bottom, var(--blue) 6px, transparent 6px);
-  background-size: 24px 24px;
-}
-
-.empty-card-body {
-  padding: 1.25rem;
-}
-
-.empty-card-body h2,
-.empty-card-body h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.25rem;
-}
-
-.empty-card-body p {
-  margin: 0;
-  color: var(--muted);
-}
-
-// ---------- Subscribe Callout (Yellow + Ink) ----------
+// ---------- Subscribe Callout (Warm Yellow Note + 3D Keycap Button) ----------
 .subscribe {
+  position: relative;
   border: 1.5px solid var(--ink);
-  padding: 1.15rem 1.25rem;
+  padding: 1.35rem 1.5rem;
   margin: 2.25rem 0 0.5rem;
   background: var(--yellow);
   color: var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 0 5px 0 rgba(20, 20, 20, 0.18);
 }
 
 .subscribe-head h2 {
   margin: 0 0 0.25rem;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   color: var(--ink);
 }
 
@@ -712,6 +674,7 @@ a.post-card:active {
 .subscribe-note {
   margin: 0.7rem 0 0;
   font-size: 0.85rem;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -737,9 +700,9 @@ a.post-card:active {
 
 .subscribe-embed .formkit-fields {
   display: flex !important;
-  gap: 0.65rem !important;
+  gap: 0.7rem !important;
   flex-wrap: wrap !important;
-  align-items: stretch !important;
+  align-items: center !important;
   margin: 0 !important;
   padding: 0 !important;
 }
@@ -752,14 +715,14 @@ a.post-card:active {
 
 .subscribe-embed .formkit-input {
   width: 100% !important;
-  height: 42px !important;
+  height: 44px !important;
   border: 1.5px solid var(--ink) !important;
-  border-radius: 0 !important;
-  background: var(--white) !important;
+  border-radius: 8px !important;
+  background: var(--cream) !important;
   color: var(--ink) !important;
   font-family: var(--sans) !important;
   font-size: 0.96rem !important;
-  padding: 8px 12px !important;
+  padding: 8px 14px !important;
   line-height: 1.4 !important;
   margin: 0 !important;
 }
@@ -767,40 +730,39 @@ a.post-card:active {
 .subscribe-embed .formkit-submit {
   flex: 0 0 auto !important;
   width: auto !important;
-  height: 42px !important;
+  height: 44px !important;
   border: 1.5px solid var(--ink) !important;
-  border-radius: 0 !important;
-  background: var(--ink) !important;
-  color: var(--white) !important;
-  font-family: var(--pixel) !important;
-  font-size: 0.82rem !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.04em !important;
-  padding: 0 16px !important;
-  box-shadow: 3px 3px 0 var(--blue) !important;
-  margin: 0 !important;
+  border-radius: 9px !important;
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+  font-family: var(--sans) !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+  letter-spacing: -0.01em !important;
+  padding: 0 18px !important;
+  box-shadow: 0 4px 0 var(--cream-skirt), 0 5.5px 0 var(--ink) !important;
+  margin: 0 0 5px 0 !important;
   cursor: pointer !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.12s ease !important;
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
 }
 
 .subscribe-embed .formkit-submit > span {
-  font-family: var(--pixel) !important;
-  font-size: 0.82rem !important;
+  font-family: var(--sans) !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
   padding: 0 !important;
 }
 
 .subscribe-embed .formkit-submit:hover {
-  background: var(--blue) !important;
-  color: var(--white) !important;
-  transform: translate(2px, 2px) !important;
-  box-shadow: 1px 1px 0 var(--ink) !important;
+  transform: translateY(2px) !important;
+  box-shadow: 0 2px 0 var(--cream-skirt), 0 3.5px 0 var(--ink) !important;
 }
 
 .subscribe-embed .formkit-submit:active {
-  transform: translate(3px, 3px) !important;
+  transform: translateY(4px) !important;
   box-shadow: 0 0 0 var(--ink) !important;
 }
 
@@ -811,30 +773,29 @@ a.post-card:active {
 .contact-note {
   margin: 0.9rem 0 0;
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--cream);
 }
 
 // ---------- Post Article ----------
 .post {
-  background: var(--white);
+  background: var(--cream);
   border: 1.5px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  padding: 1.6rem 1.75rem;
+  box-shadow: 0 5px 0 rgba(20, 20, 20, 0.18);
+  padding: 1.85rem 2rem;
 }
 
 .back-link {
   display: inline-block;
   margin-bottom: 1.1rem;
-  font-family: var(--pixel);
+  font-weight: 700;
   text-transform: uppercase;
-  font-size: 0.78rem;
-  text-decoration: none;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
   color: var(--muted);
-  padding-bottom: 2px;
 }
 
 .back-link:hover {
-  color: var(--blue);
+  color: var(--blue-dark);
 }
 
 .post-header {
@@ -854,9 +815,10 @@ a.post-card:active {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--pixel);
   font-size: 0.8rem;
+  font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--muted);
   margin: 0;
 }
@@ -874,7 +836,7 @@ a.post-card:active {
 .post-content h2 {
   font-size: 1.5rem;
   margin: 2.5rem 0 0.9rem;
-  border-left: 6px solid var(--blue);
+  border-left: 5px solid var(--blue);
   padding-left: 0.75rem;
 }
 
@@ -885,7 +847,7 @@ a.post-card:active {
 
 .post-content blockquote {
   border-left: 4px solid var(--blue);
-  background: var(--paper);
+  background: rgba(255, 255, 255, 0.55);
   padding: 0.8rem 1rem;
   margin: 1.5rem 0;
   color: var(--ink);
@@ -896,7 +858,7 @@ a.post-card:active {
 .post-content code {
   font-family: var(--mono);
   font-size: 0.88em;
-  background: var(--paper);
+  background: rgba(255, 255, 255, 0.7);
   border: 1.5px solid var(--ink);
   padding: 1px 5px;
 }
@@ -905,7 +867,7 @@ a.post-card:active {
   font-family: var(--mono);
   font-size: 0.88rem;
   background: var(--ink);
-  color: var(--pink);
+  color: var(--hl-green);
   border: 1.5px solid var(--ink);
   padding: 1rem 1.15rem;
   overflow-x: auto;
@@ -924,7 +886,7 @@ a.post-card:active {
   margin: 2rem 0;
 }
 
-// ---------- Motion: Hero Load & Stepped Scroll Reveal ----------
+// ---------- Snappy Motion ----------
 @keyframes hero-step-in {
   from {
     opacity: 0;
@@ -979,10 +941,6 @@ a.post-card:active {
     scroll-behavior: auto;
   }
 
-  .marquee-track {
-    animation: none;
-  }
-
   html.js [data-reveal],
   html.js .hero-line,
   html.js .portrait {
@@ -992,15 +950,14 @@ a.post-card:active {
     transition: none;
   }
 
-  .btn-pixel,
+  .keycap,
   .post-card,
-  .site-header,
-  a::after {
+  .site-header {
     transition: none;
   }
 }
 
-// ---------- Responsive (768px & 375px) ----------
+// ---------- Responsive ----------
 @media (max-width: 768px) {
   .post-grid--three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1014,25 +971,26 @@ a.post-card:active {
     padding-right: 16px;
   }
 
-  .site-title,
-  .site-title:visited {
-    font-size: 1.25rem;
-  }
-
-  .site-nav .page-link {
-    font-size: 0.74rem;
-    padding: 5px 8px;
+  .folder-card {
+    padding: 1.35rem 1.15rem;
   }
 
   .hero {
     flex-direction: column-reverse;
     align-items: flex-start;
-    padding: 1.15rem;
-    gap: 1.2rem;
+    gap: 1.25rem;
   }
 
   .portrait {
     width: 144px;
+  }
+
+  .keytray {
+    padding: 14px;
+  }
+
+  .keycap--tray {
+    flex: 1 1 120px;
   }
 
   .post-grid--two,
@@ -1041,16 +999,15 @@ a.post-card:active {
   }
 
   .subscribe {
-    padding: 1rem;
+    padding: 1.1rem;
   }
 
   .subscribe-embed .formkit-submit {
-    justify-content: center;
     width: 100% !important;
   }
 
   .post {
-    padding: 1.15rem 1.05rem;
+    padding: 1.25rem 1.1rem;
   }
 
   .footer-inner {
@@ -1062,6 +1019,5 @@ a.post-card:active {
 
   .footer-links {
     justify-content: center;
-    gap: 0.45rem;
   }
 }

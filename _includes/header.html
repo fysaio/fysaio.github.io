@@ -1,9 +1,9 @@
 <header class="site-header" role="banner">
   <div class="wrapper">
-    <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <a class="keycap keycap--sm keycap--blue site-brand" rel="author" href="{{ '/' | relative_url }}"><span class="keycap-face">{{ site.title | escape }}</span></a>
     <nav class="site-nav" aria-label="Primary">
-      <a class="page-link{% if page.url == '/writing/' %} is-active{% endif %}" href="{{ '/writing/' | relative_url }}">Writing</a>
-      <a class="page-link{% if page.url == '/projects/' %} is-active{% endif %}" href="{{ '/projects/' | relative_url }}">Projects</a>
+      <a class="keycap keycap--sm{% if page.url == '/writing/' %} keycap--yellow{% endif %}" href="{{ '/writing/' | relative_url }}"><span class="keycap-face">Writing</span></a>
+      <a class="keycap keycap--sm{% if page.url == '/projects/' %} keycap--yellow{% endif %}" href="{{ '/projects/' | relative_url }}"><span class="keycap-face">Projects</span></a>
     </nav>
   </div>
 </header>
