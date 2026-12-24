@@ -76,3 +76,25 @@ document.querySelectorAll("[data-discord-copy]").forEach((btn) => {
     }, 1800);
   });
 });
+
+// Show clear confirmation message after Kit form submission
+document.querySelectorAll(".subscribe-embed").forEach((wrap) => {
+  const msg = "Check your email and click the link to confirm.";
+  const applyMsg = () => {
+    const alert = wrap.querySelector(".formkit-alert-success");
+    if (alert && alert.textContent.trim().length > 0 && alert.textContent.trim() !== msg) {
+      alert.textContent = msg;
+    }
+  };
+  if ("MutationObserver" in window) {
+    new MutationObserver(applyMsg).observe(wrap, { childList: true, subtree: true, characterData: true });
+  }
+  wrap.addEventListener("submit", () => {
+    setTimeout(() => {
+      const alert = wrap.querySelector(".formkit-alert-success");
+      if (alert && !alert.textContent.trim()) {
+        alert.textContent = msg;
+      }
+    }, 600);
+  });
+});
