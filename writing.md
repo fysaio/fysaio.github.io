@@ -2,6 +2,7 @@
 layout: default
 title: Writing
 permalink: /writing/
+theme: writing
 ---
 
 {% assign visible_posts = "" | split: "" %}
@@ -11,31 +12,43 @@ permalink: /writing/
   {% endunless %}
 {% endfor %}
 
-<header class="folder-card page-head">
-  <span class="folder-corner folder-corner--tl" aria-hidden="true"></span>
-  <span class="folder-corner folder-corner--tr" aria-hidden="true"></span>
-  <span class="folder-corner folder-corner--bl" aria-hidden="true"></span>
-  <span class="folder-corner folder-corner--br" aria-hidden="true"></span>
-  <span class="tape-strip tape-strip--tr" aria-hidden="true"></span>
-  <span class="tag">{{ visible_posts | size }} {% if visible_posts.size == 1 %}POST{% else %}POSTS{% endif %}</span>
-  <h1><mark class="hl-green">Writing</mark></h1>
-  <p class="page-lead">Short, direct essays on technology, policy and Africa's digital economy. I take a position and say why.</p>
-</header>
+<main class="sheet" style="overflow:hidden">
+  <svg class="scribble" style="left:-100px;top:60px;width:1500px;height:700px;z-index:0" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)" aria-hidden="true">
+    <path class="a" d="M60 600 C-20 420 60 240 220 220 C400 200 420 380 300 400 C180 420 190 240 420 150 C640 70 900 110 1100 60"/>
+    <path class="b" d="M1250 640 C1400 560 1480 420 1380 330 C1300 260 1190 330 1260 420 C1320 490 1420 450 1440 380" stroke-width="10"/>
+  </svg>
+  <div class="patch p-a" data-torn style="right:30px;top:-10px;width:260px;height:150px;transform:rotate(-3deg);z-index:1" aria-hidden="true"></div>
+  <div class="patch p-cream" data-torn style="left:-20px;top:380px;width:200px;height:140px;transform:rotate(3deg);z-index:1" aria-hidden="true">
+    <svg class="hatch" width="100%" height="100%" viewBox="0 0 200 140">
+      <path d="M34 56 l12 -26 M66 56 l12 -26 M98 56 l12 -26 M130 56 l12 -26 M162 56 l12 -26 M28 94 l12 -26 M60 94 l12 -26 M92 94 l12 -26 M124 94 l12 -26 M156 94 l12 -26 M22 132 l12 -26 M54 132 l12 -26 M86 132 l12 -26 M118 132 l12 -26 M150 132 l12 -26 " stroke-width="5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+  <div class="wrap hero inner" style="z-index:3">
+    <div class="card">
+      <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
+      <span class="tag">Essays</span>
+      <h1><span class="hl">Writing</span></h1>
+      <p class="lede">Short, direct essays on technology, policy and Africa's digital economy. I take a position and say why.</p>
+    </div>
+  </div>
+</main>
 
-{% if visible_posts.size == 0 %}
-  <div data-reveal>
-    {% include subscribe.html heading="Get the first essay in your inbox." %}
+<div class="strip" aria-hidden="true"><span id="ticker"></span></div>
+<div class="rim" data-rim></div>
+
+<section class="sheet sheet2 pad" data-torn-top>
+  <div class="patch p-a" data-torn style="right:-40px;bottom:20px;width:320px;height:260px;transform:rotate(-6deg);z-index:1" aria-hidden="true"></div>
+  <div class="patch p-b" data-torn style="left:-60px;bottom:-30px;width:250px;height:180px;transform:rotate(5deg);z-index:1" aria-hidden="true"></div>
+  <div class="wrap">
+    {% if visible_posts.size == 0 %}
+      {% include subscribe.html heading="Get the first essay in your inbox." first=true %}
+    {% else %}
+      <div class="slabs">
+        {% for post in visible_posts %}
+          {% include post-card.html post=post %}
+        {% endfor %}
+      </div>
+      {% include subscribe.html %}
+    {% endif %}
   </div>
-{% else %}
-  {% assign grid_mod = "post-grid--three" %}
-  {% if visible_posts.size == 1 %}
-    {% assign grid_mod = "post-grid--single" %}
-  {% elsif visible_posts.size == 2 %}
-    {% assign grid_mod = "post-grid--two" %}
-  {% endif %}
-  <div class="post-grid {{ grid_mod }}" data-reveal-group>
-    {% for post in visible_posts %}
-      {% include post-card.html post=post %}
-    {% endfor %}
-  </div>
-{% endif %}
+</section>

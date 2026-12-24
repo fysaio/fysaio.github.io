@@ -1,25 +1,41 @@
 ---
 layout: default
+theme: post
 ---
 {% assign words = page.content | number_of_words %}
 {% assign mins = words | divided_by: 200 %}
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-<div class="reading-progress" aria-hidden="true">
-  <div class="reading-progress-bar"></div>
-</div>
-<article class="post">
-  <a class="back-link" href="{{ '/writing/' | relative_url }}">&larr; All writing</a>
-  <header class="post-header">
-    <span class="tag">{{ page.tag | default: "NOTE" }}</span>
-    <h1 class="post-title">{{ page.title | escape }}</h1>
-    <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time>
-      <span aria-hidden="true">&middot;</span>
-      <span>{{ mins }} min read</span>
-    </p>
-  </header>
-  <div class="post-content">
-    {{ content }}
+
+<main class="sheet" style="overflow:hidden">
+  <svg class="scribble" style="left:-120px;top:0;width:1600px;height:800px;z-index:0" viewBox="0 0 1600 800" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)" aria-hidden="true">
+    <path class="a" d="M60 700 C-30 540 60 380 200 400 C340 420 320 560 200 540 C100 520 160 300 380 220 C600 140 800 180 960 120"/>
+    <path class="b" d="M1400 120 C1560 200 1560 400 1420 420 C1300 440 1300 300 1400 300" stroke-width="10"/>
+  </svg>
+  <div class="patch p-a" data-torn style="right:20px;top:-10px;width:260px;height:170px;transform:rotate(-3deg);z-index:1" aria-hidden="true"></div>
+  <div class="wrap hero inner" style="z-index:3">
+    <div class="card">
+      <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
+      <span class="tag">{{ page.tag | default: "Essay" }}</span>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.description %}
+        <p class="lede">{{ page.description | escape }}</p>
+      {% endif %}
+    </div>
   </div>
-  {% include subscribe.html %}
-</article>
+</main>
+
+<div class="strip" aria-hidden="true"><span id="ticker"></span></div>
+<div class="rim" data-rim></div>
+
+<main class="sheet sheet2 pad grid" data-torn-top style="margin-top:0">
+  <div class="patch p-b" data-torn style="right:-50px;top:40px;width:260px;height:200px;transform:rotate(5deg);z-index:1" aria-hidden="true"></div>
+  <div class="wrap" style="z-index:3;position:relative">
+    <article class="article">
+      <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-3deg)" aria-hidden="true"></div>
+      <div class="meta">{{ page.tag | default: "Essay" }} &middot; {{ page.date | date: "%b %Y" }} &middot; {{ mins }} min read</div>
+      {{ content }}
+    </article>
+    <div style="height:90px"></div>
+    {% include subscribe.html %}
+  </div>
+</main>
