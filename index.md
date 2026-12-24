@@ -1,7 +1,7 @@
 ---
 layout: default
 theme: home
-description: "I build open-source software in public and write essays on technology, policy, systems, and where Africa's digital economy should go."
+description: "Praise Oluwafisayo Omosanya is a software developer and writer. Open-source projects and essays on technology, policy and Africa's digital economy."
 ---
 
 <main class="sheet" style="overflow:hidden">
@@ -23,11 +23,16 @@ description: "I build open-source software in public and write essays on technol
         <div>
           <span class="tag">Technologist</span>
           <h1>Praise Oluwafisayo Omosanya</h1>
-          <p class="lede">Africa is moving money, identity and data onto phones faster than it is writing the <span class="hl">rules</span> for them. I build software in public and write about the systems that should come first.</p>
+          <p class="lede">Software developer and writer. I build open-source software and write essays on technology, policy and Africa's digital economy.</p>
           <div class="actions">
             <a class="key primary" href="{{ '/writing/' | relative_url }}">Read writing &rarr;</a>
             <a class="key" href="{{ '/projects/' | relative_url }}">Projects</a>
           </div>
+          <p class="home-links">
+            <a href="{{ '/about/' | relative_url }}">About me</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="{{ '/contact/' | relative_url }}">Contact</a>
+          </p>
         </div>
         <div class="portrait">
           <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-5deg);width:110px" aria-hidden="true"></div>
@@ -103,4 +108,5 @@ description: "I build open-source software in public and write essays on technol
   </div>
 </section>
 
+{% include website-jsonld.html %}
 {% include person-jsonld.html %}

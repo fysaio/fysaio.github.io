@@ -61,3 +61,28 @@ theme: writing
     {% endif %}
   </div>
 </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Writing | Praise Oluwafisayo Omosanya",
+  "description": {{ page.description | jsonify }},
+  "url": "https://fysaio.github.io/writing/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://fysaio.github.io/#person",
+    "name": "Praise Oluwafisayo Omosanya"
+  },
+  "blogPost": [
+    {% for post in ordered_posts %}
+    {
+      "@type": "BlogPosting",
+      "headline": {{ post.title | jsonify }},
+      "datePublished": "{{ post.date | date_to_xmlschema }}",
+      "url": "{{ post.url | absolute_url }}"
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

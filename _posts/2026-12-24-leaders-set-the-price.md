@@ -3,6 +3,7 @@ layout: post
 title: "Leaders Set the Price"
 date: 2026-12-24
 description: "Achebe said the trouble with Nigeria is leadership, not its people. What that means for tribalism, patriotism, discipline and who gets to lead."
+image: /assets/og/leaders-set-the-price.png
 ---
 
 I recently read *The Trouble with Nigeria* by Chinua Achebe. One of the first things Achebe establishes is that the trouble with Nigeria is simply and squarely a failure of leadership. There is nothing fundamentally wrong with the character of Nigerians.

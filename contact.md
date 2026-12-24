@@ -2,7 +2,7 @@
 layout: default
 title: Contact
 permalink: /contact/
-description: "Contact Praise Omosanya for collaboration, opportunities, or feedback on essays about software, policy, and Africa's digital economy."
+description: "Reach Praise Oluwafisayo Omosanya on X, Instagram, Discord or email about software, policy, and Africa's digital economy."
 theme: contact
 ---
 
@@ -22,7 +22,7 @@ theme: contact
       <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
       <span class="tag">Get in touch</span>
       <h1><span class="hl">Contact</span></h1>
-      <p class="lede">If you're building in Africa's digital economy, working on policy, or you think I'm wrong about something I wrote, tell me.</p>
+      <p class="lede">Building something in Africa? Working on policy? Think I'm wrong? Find me wherever you already are. I read everything.</p>
     </div>
   </div>
 </main>
@@ -34,21 +34,11 @@ theme: contact
   <div class="patch p-a" data-torn style="left:-40px;top:40px;width:260px;height:190px;transform:rotate(-5deg);z-index:1" aria-hidden="true"></div>
   <div class="patch p-b" data-torn style="right:-50px;bottom:0;width:320px;height:240px;transform:rotate(6deg);z-index:1" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="slabs">
-      <a class="slab" href="https://x.com/fysaio"><b>X DM</b><span>@fysaio. My tweets, and the fastest way to reach me.</span></a>
-      <a id="contact-email-slab" class="slab" href="{{ '/contact/' | relative_url }}"><b>Email</b><span>For anything longer than a tweet.</span></a>
-      <a class="slab" href="https://github.com/fysaio"><b>GitHub</b><span>The code, in the open.</span></a>
+    <div class="contact-grid">
+      <a class="key contact-btn" href="https://x.com/fysaio">@fysaio on X</a>
+      <a class="key contact-btn" href="https://www.instagram.com/fysaioo/">Instagram: @fysaioo</a>
+      <button type="button" class="key contact-btn" data-discord-copy="fysaio">Discord: fysaio</button>
+      <a class="key contact-btn" data-email-link href="{{ '/contact/' | relative_url }}">Email me</a>
     </div>
   </div>
 </section>
-
-<script>
-(function () {
-  var codes = [111,108,117,119,97,102,105,115,97,121,111,56,56,56,56,64,103,109,97,105,108,46,99,111,109];
-  var addr = String.fromCharCode.apply(null, codes);
-  var slab = document.getElementById("contact-email-slab");
-  if (slab) {
-    slab.href = "mailto:" + addr;
-  }
-})();
-</script>
