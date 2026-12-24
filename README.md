@@ -19,18 +19,23 @@ Add `description` (and optional `image` and `tag`) to every post in `_posts/`:
 ---
 layout: post
 title: "Your post title"
-description: "One or two sentence summary for cards and X/Open Graph previews."
+date: 2026-12-24
+description: "One or two sentence summary for cards and social previews."
 tag: ESSAY
-image: /assets/og-default.png
+image: /assets/og/your-post-slug.png
 ---
 ```
 
-If `image` is omitted, `jekyll-seo-tag` falls back to `/assets/og-default.png`.
+If `image` is omitted, `jekyll-seo-tag` falls back to `/assets/og/site-2026-12.png`.
 
-## How I publish a post
+## Automated newsletter emails (Kit)
 
-1. Create a new file in `_posts/YYYY-MM-DD-slug.md` with `layout: post`, `title`, `description`, and optional `image` and `tag`.
-2. Preview locally with `bundle exec jekyll serve --livereload`.
-3. Commit and push to GitHub. Wait for GitHub Pages to finish building.
-4. Open Kit, create a new Broadcast, and send it to subscribers.
-5. Feed URL for reference or pasting into Kit: `https://fysaio.github.io/feed.xml`
+When a new post file is added to `_posts/` and pushed to `main`, `.github/workflows/email-new-post.yml` runs `.github/scripts/email_new_post.py` using the `KIT_API_KEY` repository secret to create a Kit broadcast via `https://api.kit.com/v4/broadcasts`.
+
+- Edits or deletions of existing posts do not trigger an email.
+- Posts with `email: false` in front matter or a future `date` (UTC+1) are skipped.
+- Duplicate broadcasts are prevented by checking existing broadcasts for the post URL.
+- Control sending via the `KIT_SEND_MODE` repository variable (Settings > Secrets and variables > Actions > Variables):
+  - `draft` (default): creates a private draft in Kit without scheduling.
+  - `schedule`: waits up to 15 minutes for the live URL to return HTTP 200, then schedules the broadcast for 10 minutes later.
+  - `off`: disables the workflow without deleting files. You can also delete `.github/workflows/email-new-post.yml` to turn it off permanently.

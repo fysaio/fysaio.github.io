@@ -548,6 +548,38 @@ h1 {
   display: none !important;
 }
 
+// Style Kit's confirmation/reCAPTCHA modal shell to match the collage theme
+.formkit-modal,
+.formkit-dialog,
+[data-sv-modal] .formkit-modal {
+  background: var(--cream) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 10px 0 -2px rgba(23, 20, 28, .22) !important;
+  font-family: var(--sans) !important;
+  color: var(--ink) !important;
+}
+
+.formkit-modal .formkit-submit,
+.formkit-dialog .formkit-submit {
+  font: 800 16px 'Inter', sans-serif !important;
+  color: var(--ktext) !important;
+  background: var(--ktop) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 10px !important;
+  padding: 10px 22px 11px !important;
+  box-shadow: 0 5px 0 -1px var(--kside), 0 5px 0 1px var(--ink) !important;
+  cursor: pointer !important;
+}
+
+.formkit-modal .formkit-close,
+.formkit-dialog .formkit-close {
+  background: var(--cream-d) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 8px !important;
+  color: var(--ink) !important;
+}
+
 // Decor
 .decor {
   position: absolute;
@@ -647,7 +679,12 @@ footer a:hover,
     align-items: center;
     text-align: center;
   }
-  footer a:first-child {
+  .footer-links {
+    justify-content: center;
+    gap: 10px 18px;
+  }
+  footer a,
+  .footer-copy-btn {
     margin-left: 0;
   }
 }

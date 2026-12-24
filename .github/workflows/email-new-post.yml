@@ -1,0 +1,54 @@
+name: Email new post via Kit
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "_posts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  email-new-post:
+    runs-on: ubuntu-latest
+    if: ${{ vars.KIT_SEND_MODE != 'off' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Find newly added posts
+        id: changed
+        shell: bash
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BEFORE="HEAD~1"
+          fi
+          mapfile -t NEW_POSTS < <(git diff --diff-filter=A --name-only "$BEFORE" "${{ github.sha }}" -- '_posts/*.md' '_posts/*.markdown')
+          if [ ${#NEW_POSTS[@]} -eq 0 ]; then
+            echo "has_posts=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_posts=true" >> "$GITHUB_OUTPUT"
+            printf 'posts<<EOF\n' >> "$GITHUB_OUTPUT"
+            printf '%s\n' "${NEW_POSTS[@]}" >> "$GITHUB_OUTPUT"
+            printf 'EOF\n' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.changed.outputs.has_posts == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Create Kit broadcast
+        if: steps.changed.outputs.has_posts == 'true'
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          KIT_SEND_MODE: ${{ vars.KIT_SEND_MODE || 'draft' }}
+        run: |
+          mapfile -t POSTS <<< "${{ steps.changed.outputs.posts }}"
+          python .github/scripts/email_new_post.py "${POSTS[@]}"
