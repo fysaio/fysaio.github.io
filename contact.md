@@ -7,7 +7,7 @@ theme: contact
 ---
 
 <main class="sheet" style="overflow:hidden">
-  <svg class="scribble" style="left:-60px;top:-20px;width:1500px;height:700px;z-index:0" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)" aria-hidden="true">
+  <svg class="scribble" style="left:-60px;top:-20px;width:1500px;height:700px;z-index:0;opacity:.82" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path class="a" d="M1400 560 C1240 700 1000 640 1060 500 C1120 380 1300 440 1230 540 C1170 620 900 560 760 640"/>
     <path class="b" d="M40 100 C140 -10 340 20 320 140 C300 250 100 230 150 130" stroke-width="10"/>
   </svg>
@@ -20,7 +20,7 @@ theme: contact
   <div class="wrap hero inner" style="z-index:3">
     <div class="card">
       <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
-      <span class="tag">Contact</span>
+      <span class="tag">Get in touch</span>
       <h1><span class="hl">Contact</span></h1>
       <p class="lede">If you're building in Africa's digital economy, working on policy, or you think I'm wrong about something I wrote, tell me.</p>
     </div>

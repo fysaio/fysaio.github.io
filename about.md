@@ -7,7 +7,7 @@ theme: contact
 ---
 
 <main class="sheet" style="overflow:hidden">
-  <svg class="scribble" style="left:-60px;top:-20px;width:1500px;height:700px;z-index:0" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)" aria-hidden="true">
+  <svg class="scribble" style="left:-60px;top:-20px;width:1500px;height:700px;z-index:0;opacity:.82" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path class="a" d="M1400 560 C1240 700 1000 640 1060 500 C1120 380 1300 440 1230 540 C1170 620 900 560 760 640"/>
     <path class="b" d="M40 100 C140 -10 340 20 320 140 C300 250 100 230 150 130" stroke-width="10"/>
   </svg>
@@ -20,7 +20,7 @@ theme: contact
   <div class="wrap hero inner" style="z-index:3">
     <div class="card">
       <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
-      <span class="tag">About</span>
+      <span class="tag">Profile</span>
       <h1><span class="hl">About</span></h1>
       <p class="lede">Nigerian software developer and writer, building in public as fysaio.</p>
     </div>
@@ -36,7 +36,7 @@ theme: contact
     <article class="article">
       <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-3deg)" aria-hidden="true"></div>
       <p>I am Praise Oluwafisayo Omosanya, a Nigerian software developer and writer working in the open under the handle fysaio.</p>
-      <p>Africa is moving money, identity and data onto phones faster than it is writing the rules for them. Praise builds open-source software in public and writes essays on the systems, policies and standards that should come first.</p>
+      <p>Africa is moving money, identity and data onto phones faster than it is writing the rules for them. I build open-source software in public and write essays on the systems, policies and standards that should come first.</p>
       <p>You can read my <a href="{{ '/writing/' | relative_url }}">writing on technology and Africa's digital economy</a>, browse my <a href="{{ '/projects/' | relative_url }}">open-source projects</a>, or follow my work on <a href="https://x.com/fysaio">X (@fysaio)</a> and <a href="https://github.com/fysaio">GitHub</a>.</p>
     </article>
   </div>

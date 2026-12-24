@@ -5,7 +5,7 @@ description: "I build open-source software in public and write essays on technol
 ---
 
 <main class="sheet" style="overflow:hidden">
-  <svg class="scribble" style="left:-140px;top:-30px;width:1700px;height:860px;z-index:0" viewBox="0 0 1700 860" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)" aria-hidden="true">
+  <svg class="scribble" style="left:-140px;top:-30px;width:1700px;height:860px;z-index:0;opacity:.82" viewBox="0 0 1700 860" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path class="a" d="M90 760 C-40 560 10 300 190 200 C330 120 470 190 430 330 C390 470 200 440 240 300 C280 170 520 60 760 90"/>
     <path class="a" d="M1180 820 C1330 740 1500 780 1560 650 C1620 520 1480 430 1400 520 C1330 600 1450 700 1560 640" stroke-width="10"/>
   </svg>
@@ -49,7 +49,7 @@ description: "I build open-source software in public and write essays on technol
 {% endfor %}
 
 <section class="sheet sheet2 pad" data-torn-top>
-  <svg class="scribble" style="left:-120px;top:20px;width:1500px;height:560px;z-index:0" viewBox="0 0 1500 560" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)" aria-hidden="true">
+  <svg class="scribble" style="left:-120px;top:20px;width:1500px;height:560px;z-index:0;opacity:.82" viewBox="0 0 1500 560" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path class="b" d="M40 120 C200 -30 420 20 400 170 C380 330 120 330 150 190 C180 60 520 40 760 150 C980 250 1120 80 1300 120 C1460 160 1480 330 1330 420"/>
   </svg>
   <div class="patch p-b" data-torn style="right:-60px;bottom:10px;width:380px;height:360px;transform:rotate(-7deg);z-index:1" aria-hidden="true">
