@@ -679,7 +679,12 @@ footer a:hover,
     align-items: center;
     text-align: center;
   }
-  footer a:first-child {
+  .footer-links {
+    justify-content: center;
+    gap: 10px 18px;
+  }
+  footer a,
+  .footer-copy-btn {
     margin-left: 0;
   }
 }
