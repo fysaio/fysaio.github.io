@@ -1,8 +1,8 @@
 title: "Praise Oluwafisayo Omosanya"
-tagline: "Software, policy and Africa's digital economy"
+tagline: "Software, policy, Africa"
 handle: fysaio
 author: "Praise Oluwafisayo Omosanya"
-description: "Praise Oluwafisayo Omosanya builds open-source software in public and writes essays on technology, policy, and Africa's digital economy."
+description: "I build open-source software in public and write essays on technology, policy, systems, and where Africa's digital economy should go."
 url: https://fysaio.github.io
 baseurl: ""
 lang: en
@@ -27,10 +27,10 @@ social:
   links:
     - https://x.com/fysaio
     - https://github.com/fysaio
-    - https://instagram.com/fysaioo
+    - https://www.instagram.com/fysaioo/
 
 defaults:
   - scope:
       path: ""
     values:
-      image: /assets/og-collage.png
+      image: /assets/og/site-2026-12.png

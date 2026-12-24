@@ -40,3 +40,18 @@ theme: projects
     {% include subscribe.html first=true %}
   </div>
 </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Projects | Praise Oluwafisayo Omosanya",
+  "description": {{ page.description | jsonify }},
+  "url": "https://fysaio.github.io/projects/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://fysaio.github.io/#person",
+    "name": "Praise Oluwafisayo Omosanya"
+  }
+}
+</script>

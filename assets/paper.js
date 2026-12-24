@@ -52,3 +52,27 @@ if (tickerEl) {
   const chunk = words.join("  /  ") + "  /  ";
   tickerEl.textContent = chunk.repeat(8);
 }
+
+// Assemble mailto links without plain-text email in HTML
+(function () {
+  const codes = [111,108,117,119,97,102,105,115,97,121,111,56,56,56,56,64,103,109,97,105,108,46,99,111,109];
+  const addr = String.fromCharCode.apply(null, codes);
+  document.querySelectorAll("[data-email-link]").forEach((el) => {
+    el.href = "mailto:" + addr;
+  });
+})();
+
+// Copy Discord handle to clipboard with confirmation
+document.querySelectorAll("[data-discord-copy]").forEach((btn) => {
+  const original = btn.textContent;
+  btn.addEventListener("click", () => {
+    const handle = btn.getAttribute("data-discord-copy") || "fysaio";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(handle).catch(() => {});
+    }
+    btn.textContent = "Copied";
+    setTimeout(() => {
+      btn.textContent = original;
+    }, 1800);
+  });
+});

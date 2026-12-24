@@ -3,6 +3,7 @@ layout: post
 title: "Who Gets to Interpret a People?"
 date: 2026-12-24
 description: "Who gets to interpret a people, and what happens when those people surrender the authority to interpret themselves?"
+image: /assets/og/who-gets-to-interpret-a-people.png
 ---
 
 I have just finished reading Chinua Achebe's *An Image of Africa: Racism in Conrad's Heart of Darkness*, and beyond looking at Joseph Conrad as a blatant racist, the bigger question for me here is: who gets to interpret a people, and what happens when those people surrender the authority to interpret themselves?

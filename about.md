@@ -2,7 +2,7 @@
 layout: default
 title: About
 permalink: /about/
-description: "About Praise Oluwafisayo Omosanya, a Nigerian software developer building in public and writing on Africa's digital economy."
+description: "I'm Praise Oluwafisayo Omosanya, a software developer and writer building in public and writing on Africa's digital economy."
 theme: contact
 ---
 
@@ -22,7 +22,7 @@ theme: contact
       <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
       <span class="tag">Profile</span>
       <h1><span class="hl">About</span></h1>
-      <p class="lede">Nigerian software developer and writer, building in public as fysaio.</p>
+      <p class="lede">Software developer and writer from Nigeria.</p>
     </div>
   </div>
 </main>
@@ -35,9 +35,9 @@ theme: contact
   <div class="wrap" style="z-index:3;position:relative">
     <article class="article">
       <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-3deg)" aria-hidden="true"></div>
-      <p>I am Praise Oluwafisayo Omosanya, a Nigerian software developer and writer working in the open under the handle fysaio.</p>
-      <p>Africa is moving money, identity and data onto phones faster than it is writing the rules for them. I build open-source software in public and write essays on the systems, policies and standards that should come first.</p>
-      <p>You can read my <a href="{{ '/writing/' | relative_url }}">writing on technology and Africa's digital economy</a>, browse my <a href="{{ '/projects/' | relative_url }}">open-source projects</a>, or follow my work on <a href="https://x.com/fysaio">X (@fysaio)</a> and <a href="https://github.com/fysaio">GitHub</a>.</p>
+      <p>I'm Praise Oluwafisayo Omosanya, a software developer and writer. Most people call me Praise, and friends call me Fisayo.</p>
+      <p>I build open-source software in public and write essays on technology, policy, leadership and Africa's digital economy. This site is where the code and the notes live.</p>
+      <p>You can read my <a href="{{ '/writing/' | relative_url }}">essays on technology and policy</a>, browse my <a href="{{ '/projects/' | relative_url }}">open-source projects</a>, or follow my work on <a href="https://x.com/fysaio">X</a>, <a href="https://github.com/fysaio">GitHub</a> and <a href="https://www.instagram.com/fysaioo/">Instagram</a>.</p>
     </article>
   </div>
 </main>
