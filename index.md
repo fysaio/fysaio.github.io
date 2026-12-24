@@ -28,11 +28,6 @@ description: "Praise Oluwafisayo Omosanya is a software developer and writer. Op
             <a class="key primary" href="{{ '/writing/' | relative_url }}">Read writing &rarr;</a>
             <a class="key" href="{{ '/projects/' | relative_url }}">Projects</a>
           </div>
-          <p class="home-links">
-            <a href="{{ '/about/' | relative_url }}">About me</a>
-            <span aria-hidden="true">&middot;</span>
-            <a href="{{ '/contact/' | relative_url }}">Contact</a>
-          </p>
         </div>
         <div class="portrait">
           <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-5deg);width:110px" aria-hidden="true"></div>

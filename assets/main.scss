@@ -29,6 +29,9 @@ html {
 
 body {
   position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: 'Inter', system-ui, sans-serif;
   color: var(--ink);
   background: var(--bg1);
@@ -561,7 +564,7 @@ footer {
   z-index: 3;
   background: var(--cream);
   padding: 34px 0 40px;
-  margin-top: -30px;
+  margin-top: auto;
 }
 
 footer .wrap {
