@@ -2,15 +2,20 @@
 layout: default
 title: Subscribed
 permalink: /subscribed/
+theme: writing
 ---
 
-<header class="page-head">
-  <span class="tag">EMAIL</span>
-  <h1>Subscribed</h1>
-  <p class="page-lead">You are on the list. One email when I publish. Nothing else.</p>
-</header>
-
-<div class="hero-actions">
-  <a class="btn-pixel" href="{{ '/writing/' | relative_url }}">Read writing &rarr;</a>
-  <a class="btn-pixel btn-secondary" href="{{ '/' | relative_url }}">Home</a>
-</div>
+<main class="sheet" style="overflow:hidden">
+  <div class="wrap hero inner" style="z-index:3">
+    <div class="card">
+      <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
+      <span class="tag">Email</span>
+      <h1><span class="hl">Subscribed</span></h1>
+      <p class="lede">You are on the list. One email when I publish. Nothing else.</p>
+      <div class="actions">
+        <a class="key primary" href="{{ '/writing/' | relative_url }}">Read writing &rarr;</a>
+        <a class="key" href="{{ '/' | relative_url }}">Home</a>
+      </div>
+    </div>
+  </div>
+</main>
