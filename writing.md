@@ -2,6 +2,7 @@
 layout: default
 title: Writing
 permalink: /writing/
+description: "Short, direct essays by Praise Omosanya on technology, policy, and Africa's digital economy. Clear positions and arguments."
 theme: writing
 ---
 

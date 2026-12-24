@@ -2,6 +2,7 @@
 layout: default
 title: Projects
 permalink: /projects/
+description: "Open-source software and public experiments by Praise Oluwafisayo Omosanya. Browse active repositories and tools on GitHub."
 theme: projects
 ---
 

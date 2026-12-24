@@ -2,6 +2,7 @@
 layout: default
 title: Contact
 permalink: /contact/
+description: "Contact Praise Omosanya for collaboration, opportunities, or feedback on essays about software, policy, and Africa's digital economy."
 theme: contact
 ---
 

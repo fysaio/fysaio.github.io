@@ -1,9 +1,10 @@
 <header>
   <div class="wrap">
-    <a class="logo" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <a class="logo" rel="author" href="{{ '/' | relative_url }}">{{ site.handle | default: "fysaio" }}</a>
     <nav aria-label="Primary">
       <a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' or page.layout == 'post' %} class="on"{% endif %}>Writing</a>
       <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} class="on"{% endif %}>Projects</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="on"{% endif %}>About</a>
       <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} class="on"{% endif %}>Contact</a>
     </nav>
   </div>

@@ -1,14 +1,17 @@
-title: fysaio
-author: Praise Oluwafisayo Omosanya
-description: "Africa is moving money, identity and data onto phones faster than it is writing the rules for them. I build software in public and write about the systems that should come first."
+title: "Praise Oluwafisayo Omosanya"
+tagline: "Software, policy and Africa's digital economy"
+handle: fysaio
+author: "Praise Oluwafisayo Omosanya"
+description: "Praise Oluwafisayo Omosanya builds open-source software in public and writes essays on technology, policy, and Africa's digital economy."
 url: https://fysaio.github.io
 baseurl: ""
+lang: en
 
 header_pages:
   - writing.md
   - projects.md
-
-theme: minima
+  - about.md
+  - contact.md
 
 plugins:
   - jekyll-feed
@@ -30,4 +33,4 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /assets/me-ink.png
+      image: /assets/og-collage.png
