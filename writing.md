@@ -12,6 +12,14 @@ theme: writing
     {% assign visible_posts = visible_posts | push: post %}
   {% endunless %}
 {% endfor %}
+{% assign grouped_posts = visible_posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" %}
+{% assign ordered_posts = "" | split: "" %}
+{% for day in grouped_posts %}
+  {% assign day_posts = day.items | sort: "title" %}
+  {% for p in day_posts %}
+    {% assign ordered_posts = ordered_posts | push: p %}
+  {% endfor %}
+{% endfor %}
 
 <main class="sheet" style="overflow:hidden">
   <svg class="scribble" style="left:-100px;top:60px;width:1500px;height:700px;z-index:0;opacity:.82" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -41,11 +49,11 @@ theme: writing
   <div class="patch p-a" data-torn style="right:-40px;bottom:20px;width:320px;height:260px;transform:rotate(-6deg);z-index:1" aria-hidden="true"></div>
   <div class="patch p-b" data-torn style="left:-60px;bottom:-30px;width:250px;height:180px;transform:rotate(5deg);z-index:1" aria-hidden="true"></div>
   <div class="wrap">
-    {% if visible_posts.size == 0 %}
+    {% if ordered_posts.size == 0 %}
       {% include subscribe.html heading="Get the first essay in your inbox." first=true %}
     {% else %}
       <div class="slabs">
-        {% for post in visible_posts %}
+        {% for post in ordered_posts %}
           {% include post-card.html post=post %}
         {% endfor %}
       </div>

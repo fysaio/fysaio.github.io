@@ -47,6 +47,14 @@ description: "I build open-source software in public and write essays on technol
     {% assign visible_posts = visible_posts | push: post %}
   {% endunless %}
 {% endfor %}
+{% assign grouped_posts = visible_posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" %}
+{% assign ordered_posts = "" | split: "" %}
+{% for day in grouped_posts %}
+  {% assign day_posts = day.items | sort: "title" %}
+  {% for p in day_posts %}
+    {% assign ordered_posts = ordered_posts | push: p %}
+  {% endfor %}
+{% endfor %}
 
 <section class="sheet sheet2 pad" data-torn-top>
   <svg class="scribble" style="left:-120px;top:20px;width:1500px;height:560px;z-index:0;opacity:.82" viewBox="0 0 1500 560" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -77,17 +85,17 @@ description: "I build open-source software in public and write essays on technol
   </svg>
 
   <div class="wrap">
-    {% if visible_posts.size > 0 %}
+    {% if ordered_posts.size > 0 %}
     <div class="section-head">
       <span class="tag">Latest writing</span>
     </div>
     <div class="slabs">
-      {% for post in visible_posts limit:1 %}
+      {% for post in ordered_posts limit:2 %}
         {% include post-card.html post=post %}
       {% endfor %}
     </div>
     {% endif %}
-    {% if visible_posts.size > 0 %}
+    {% if ordered_posts.size > 0 %}
       {% include subscribe.html %}
     {% else %}
       {% include subscribe.html first=true %}
