@@ -48,3 +48,33 @@ theme: post
     {% include subscribe.html %}
   </div>
 </main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.date | date_to_xmlschema }}",
+  "image": "{{ page.image | default: site.defaults[0].values.image | absolute_url }}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ page.url | absolute_url }}"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://fysaio.github.io/#person",
+    "name": "Praise Oluwafisayo Omosanya",
+    "alternateName": ["Praise Omosanya", "Oluwafisayo Omosanya", "fysaio"],
+    "url": "https://fysaio.github.io",
+    "image": "https://fysaio.github.io/assets/me-ink.png",
+    "jobTitle": "Software developer and writer",
+    "sameAs": [
+      "https://github.com/fysaio",
+      "https://x.com/fysaio",
+      "https://instagram.com/fysaioo"
+    ]
+  }
+}
+</script>

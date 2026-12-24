@@ -1,6 +1,7 @@
 ---
 layout: default
 theme: home
+description: "I build open-source software in public and write essays on technology, policy, systems, and where Africa's digital economy should go."
 ---
 
 <main class="sheet" style="overflow:hidden">
@@ -30,7 +31,7 @@ theme: home
         </div>
         <div class="portrait">
           <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-5deg);width:110px" aria-hidden="true"></div>
-          <img src="{{ '/assets/me-ink.png' | relative_url }}" alt="Praise Oluwafisayo Omosanya" width="250" height="319" fetchpriority="high">
+          <img src="{{ '/assets/me-ink.png' | relative_url }}" alt="Illustrated portrait of Praise Omosanya" width="250" height="319" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -93,3 +94,5 @@ theme: home
     {% endif %}
   </div>
 </section>
+
+{% include person-jsonld.html %}
