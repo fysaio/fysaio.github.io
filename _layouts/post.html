@@ -3,8 +3,10 @@ layout: default
 theme: post
 ---
 {% assign words = page.content | number_of_words %}
-{% assign mins = words | divided_by: 200 %}
+{% assign mins = words | plus: 219 | divided_by: 220 %}
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+{% assign title_words = page.title | split: " " %}
+{% assign split_at = title_words.size | minus: 2 %}
 
 <main class="sheet" style="overflow:hidden">
   <svg class="scribble" style="left:-120px;top:0;width:1600px;height:800px;z-index:0" viewBox="0 0 1600 800" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)" aria-hidden="true">
@@ -16,7 +18,13 @@ theme: post
     <div class="card">
       <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
       <span class="tag">{{ page.tag | default: "Essay" }}</span>
-      <h1>{{ page.title | escape }}</h1>
+      <h1>
+        {% if title_words.size > 2 %}
+          {{ title_words | slice: 0, split_at | join: " " | escape }} <span class="hl">{{ title_words | slice: split_at, 2 | join: " " | escape }}</span>
+        {% else %}
+          <span class="hl">{{ page.title | escape }}</span>
+        {% endif %}
+      </h1>
       {% if page.description %}
         <p class="lede">{{ page.description | escape }}</p>
       {% endif %}
@@ -32,7 +40,8 @@ theme: post
   <div class="wrap" style="z-index:3;position:relative">
     <article class="article">
       <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-3deg)" aria-hidden="true"></div>
-      <div class="meta">{{ page.tag | default: "Essay" }} &middot; {{ page.date | date: "%b %Y" }} &middot; {{ mins }} min read</div>
+      <a class="back-link" href="{{ '/writing/' | relative_url }}">&larr; Back to writing</a>
+      <div class="meta">{{ page.tag | default: "Essay" }} &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> &middot; {{ mins }} min read</div>
       {{ content }}
     </article>
     <div style="height:90px"></div>

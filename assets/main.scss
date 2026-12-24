@@ -746,22 +746,58 @@ nav a.on {
 }
 
 // Article
+.section-head {
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 4;
+}
+
+.section-head .tag {
+  background: var(--cream);
+  margin-bottom: 0;
+}
+
 .article {
   max-width: 720px;
   margin: 0 auto;
   background: var(--cream);
   border: 2px solid var(--ink);
   border-radius: 6px;
-  padding: 54px 56px 60px;
+  padding: 46px 56px 60px;
   position: relative;
   box-shadow: 0 10px 0 -2px rgba(23, 20, 28, .14);
 }
+.article .back-link {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 2px;
+  margin-bottom: 22px;
+}
+.article .back-link:hover {
+  opacity: .75;
+}
 .article .meta {
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: .08em;
-  text-transform: uppercase;
+  font-variant-caps: all-small-caps;
   margin-bottom: 26px;
+}
+.article em {
+  font-style: italic;
+}
+.article hr {
+  width: 96px;
+  height: 4px;
+  border: 0;
+  background: var(--ink);
+  margin: 38px auto;
 }
 .article p {
   font-size: 21px;

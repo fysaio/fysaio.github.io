@@ -77,8 +77,11 @@ theme: home
 
   <div class="wrap">
     {% if visible_posts.size > 0 %}
+    <div class="section-head">
+      <span class="tag">Latest writing</span>
+    </div>
     <div class="slabs">
-      {% for post in visible_posts limit:3 %}
+      {% for post in visible_posts limit:1 %}
         {% include post-card.html post=post %}
       {% endfor %}
     </div>
