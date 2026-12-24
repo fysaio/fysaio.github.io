@@ -40,27 +40,14 @@ a {
   color: inherit;
 }
 
-// Paper grain over everything
+// Lightweight pre-baked paper grain (no live SVG feTurbulence on scroll)
 body::after {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 100;
-  opacity: .55;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 1.1 -.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 99;
-  opacity: .35;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .9 -.25'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+  background: url("/assets/grain.png") repeat;
 }
 
 .wrap {
@@ -80,9 +67,18 @@ header .wrap {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: nowrap;
 }
 
 .logo {
+  flex: 0 0 auto;
   font-weight: 800;
   font-size: 22px;
   letter-spacing: -.02em;
@@ -97,8 +93,9 @@ header .wrap {
 nav a {
   font-weight: 700;
   font-size: 16px;
-  margin-left: 26px;
+  margin-left: 0;
   text-decoration: none;
+  white-space: nowrap;
   background-image: linear-gradient(var(--ink), var(--ink));
   background-size: 0 2px;
   background-repeat: no-repeat;
@@ -305,6 +302,7 @@ h1 {
   font-weight: 800;
   font-size: 22px;
   letter-spacing: .14em;
+  will-change: transform;
   animation: slide 32s linear infinite;
   padding-right: 0;
 }
@@ -539,6 +537,19 @@ footer a:hover {
 }
 
 @media (max-width: 760px) {
+  .wrap {
+    width: min(1080px, 100% - 32px);
+  }
+  .logo {
+    font-size: 18px;
+    padding: 2px 10px 3px;
+  }
+  header nav {
+    gap: 12px;
+  }
+  nav a {
+    font-size: 14px;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
   }
@@ -556,10 +567,6 @@ footer a:hover {
   .slab span {
     border-left: none;
     padding-left: 0;
-  }
-  nav a {
-    margin-left: 16px;
-    font-size: 15px;
   }
   .subscribe-embed .formkit-submit {
     width: 100% !important;

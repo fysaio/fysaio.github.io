@@ -7,7 +7,7 @@ theme: projects
 ---
 
 <main class="sheet" style="overflow:hidden">
-  <svg class="scribble" style="left:-80px;top:10px;width:1500px;height:700px;z-index:0" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)" aria-hidden="true">
+  <svg class="scribble" style="left:-80px;top:10px;width:1500px;height:700px;z-index:0;opacity:.82" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path class="a" d="M1380 90 C1200 -20 980 60 1060 200 C1130 320 1320 240 1240 140 C1170 60 900 140 700 90"/>
     <path class="b" d="M80 660 C-10 520 80 400 200 440 C320 480 260 600 160 580" stroke-width="10"/>
   </svg>

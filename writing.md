@@ -14,7 +14,7 @@ theme: writing
 {% endfor %}
 
 <main class="sheet" style="overflow:hidden">
-  <svg class="scribble" style="left:-100px;top:60px;width:1500px;height:700px;z-index:0" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)" aria-hidden="true">
+  <svg class="scribble" style="left:-100px;top:60px;width:1500px;height:700px;z-index:0;opacity:.82" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path class="a" d="M60 600 C-20 420 60 240 220 220 C400 200 420 380 300 400 C180 420 190 240 420 150 C640 70 900 110 1100 60"/>
     <path class="b" d="M1250 640 C1400 560 1480 420 1380 330 C1300 260 1190 330 1260 420 C1320 490 1420 450 1440 380" stroke-width="10"/>
   </svg>
