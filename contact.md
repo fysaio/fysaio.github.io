@@ -37,7 +37,7 @@ theme: contact
     <div class="contact-grid">
       <a class="key contact-btn" href="https://x.com/fysaio">@fysaio on X</a>
       <a class="key contact-btn" href="https://www.instagram.com/fysaioo/">Instagram: @fysaioo</a>
-      <button type="button" class="key contact-btn" data-discord-copy="fysaio">Discord: fysaio</button>
+      <a class="key contact-btn" href="https://discord.com/users/1378437600699879596">Discord: fysaio</a>
       <a class="key contact-btn" data-email-link href="{{ '/contact/' | relative_url }}">Email me</a>
     </div>
   </div>
