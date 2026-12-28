@@ -27,10 +27,10 @@
   --s-8: 64px;
   --s-9: 96px;
 
-  --outline: 2.5px solid var(--ink);
-  --radius: 14px;
+  --outline: 1.5px solid var(--ink);
+  --radius: 12px;
   --radius-pill: 999px;
-  --shadow-card: drop-shadow(5px 6px 0 var(--ink));
+  --shadow-card: drop-shadow(0 8px 18px rgba(23, 20, 28, .12));
   --ease: 160ms ease;
 }
 
@@ -175,7 +175,7 @@ main.sheet {
   z-index: 1;
   height: 34px;
   margin-bottom: -34px;
-  background-color: var(--cream);
+  background-color: #FFFFFF;
 }
 
 .sheet2 {
@@ -205,15 +205,20 @@ main.sheet {
   z-index: 4;
 }
 
-.folder::before {
+// 4 vector selection handles at the corners of the artboard card
+.folder::after {
   content: "";
   position: absolute;
-  inset: 0;
-  transform: translate(10px, 10px) rotate(1deg);
-  background-color: var(--cream-back);
-  border: var(--outline);
-  border-radius: 0 var(--radius) var(--radius) var(--radius);
-  z-index: 0;
+  inset: -4.5px;
+  pointer-events: none;
+  z-index: 6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Crect x='0.75' y='0.75' width='7.5' height='7.5' fill='%23FFFFFF' stroke='%2317141C' stroke-width='1.5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Crect x='0.75' y='0.75' width='7.5' height='7.5' fill='%23FFFFFF' stroke='%2317141C' stroke-width='1.5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Crect x='0.75' y='0.75' width='7.5' height='7.5' fill='%23FFFFFF' stroke='%2317141C' stroke-width='1.5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Crect x='0.75' y='0.75' width='7.5' height='7.5' fill='%23FFFFFF' stroke='%2317141C' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-position: 0 0, 100% 0, 0 100%, 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .card {
@@ -221,7 +226,7 @@ main.sheet {
   z-index: 1;
   background-color: var(--cream);
   border: var(--outline);
-  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  border-radius: 0;
   padding: var(--s-7);
 }
 
@@ -229,24 +234,24 @@ main.sheet {
 .card::before {
   content: "";
   position: absolute;
-  left: -2.5px;
-  top: -30px;
-  width: clamp(140px, 34%, 250px);
-  height: 32px;
+  left: -1.5px;
+  top: -28px;
+  width: clamp(140px, 34%, 240px);
+  height: 30px;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 32' preserveAspectRatio='none'%3E%3Cpath d='M1.25 32 V14 Q1.25 2 14 2 H188 Q200 2 208 11 L238 32 Z' fill='%23F3ECD9' stroke='%2317141C' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0.75 30 V13 Q0.75 1.5 12 1.5 H188 Q200 1.5 208 10 L238.5 30 Z' fill='%23F3ECD9' stroke='%2317141C' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 
-// 6px cream bridge hiding body border under the tab
+// Cream bridge hiding body border under the tab
 .card::after {
   content: "";
   position: absolute;
   left: 0;
-  top: -3px;
-  width: calc(clamp(140px, 34%, 250px) - 6px);
-  height: 6px;
+  top: -2px;
+  width: calc(clamp(140px, 34%, 240px) - 4px);
+  height: 4px;
   background-color: var(--cream);
   pointer-events: none;
 }
@@ -264,12 +269,13 @@ main.sheet {
 .tag {
   display: inline-block;
   font-weight: 800;
-  font-size: 14px;
-  letter-spacing: .04em;
-  padding: var(--s-1) var(--s-3);
+  font-size: 13px;
+  letter-spacing: .06em;
+  padding: 5px 12px 5px 10px;
   background-color: var(--tag);
-  border: var(--outline);
-  border-radius: var(--radius-pill);
+  border: none;
+  border-left: 5px solid var(--ink);
+  border-radius: 0;
   margin-bottom: var(--s-4);
   text-transform: uppercase;
   color: var(--ink);
@@ -279,15 +285,17 @@ main.sheet {
   display: inline-block;
   font-weight: 800;
   font-size: 13px;
-  letter-spacing: .04em;
-  padding: var(--s-1) var(--s-3);
+  letter-spacing: .06em;
+  padding: 6px 14px;
   background-color: var(--yellow);
-  border: var(--outline);
-  border-radius: var(--radius-pill);
+  border: none;
+  border-radius: 0;
   margin-bottom: var(--s-4);
   text-transform: uppercase;
   color: var(--ink);
-  transform: rotate(-2deg);
+  transform: rotate(-2.5deg);
+  clip-path: polygon(0 6%, 4% 0, 96% 2%, 100% 10%, 98% 92%, 95% 100%, 3% 98%, 0 90%);
+  filter: drop-shadow(0 2px 4px rgba(23, 20, 28, .12));
 }
 
 h1, h2, h3 {
@@ -363,82 +371,92 @@ h1 {
   flex: 1 1 0;
 }
 
-// ---------- Raised 3D Keycaps (.key) ----------
+// ---------- Sculpted 3D Beveled Keycaps (.key) ----------
 .key {
   --top: var(--cream);
   --side: var(--kside);
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 54px;
-  padding: 0 28px;
-  margin-bottom: 9px;
+  min-height: 58px;
+  padding: 0 28px 9px 28px;
+  margin-bottom: 6px;
   font: 800 17px 'Inter', sans-serif;
   letter-spacing: -.01em;
   text-decoration: none;
   color: var(--ink);
-  background-color: var(--top);
-  border: 2.5px solid var(--ink);
-  border-radius: 14px;
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, .55),
-    inset 0 -3px 0 rgba(23, 20, 28, .12),
-    0 9px 0 -1px var(--side),
-    0 9px 0 1px var(--ink);
+  background-color: var(--side);
+  background-image:
+    linear-gradient(to bottom right, transparent calc(50% - .75px), var(--ink) calc(50% - .75px), var(--ink) calc(50% + .75px), transparent calc(50% + .75px)),
+    linear-gradient(to bottom left, transparent calc(50% - .75px), var(--ink) calc(50% - .75px), var(--ink) calc(50% + .75px), transparent calc(50% + .75px)),
+    linear-gradient(to top right, transparent calc(50% - .75px), var(--ink) calc(50% - .75px), var(--ink) calc(50% + .75px), transparent calc(50% + .75px)),
+    linear-gradient(to top left, transparent calc(50% - .75px), var(--ink) calc(50% - .75px), var(--ink) calc(50% + .75px), transparent calc(50% + .75px));
+  background-size: 7px 6px, 7px 6px, 8px 13px, 8px 13px;
+  background-position: 0 0, 100% 0, 0 100%, 100% 100%;
+  background-repeat: no-repeat;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 5px 0 rgba(23, 20, 28, .22);
   transition: transform var(--ease), box-shadow var(--ease);
   cursor: pointer;
+}
+
+.key::before {
+  content: "";
+  position: absolute;
+  inset: 3px 6px 12px 6px;
+  border-radius: 7px;
+  background-color: var(--top);
+  border: 1.5px solid var(--ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55);
+  z-index: -1;
 }
 
 .key::after {
   content: "";
   position: absolute;
-  inset: 5px;
-  border-radius: 9px;
-  border: 2px solid rgba(23, 20, 28, .14);
+  inset: 7px 10px 16px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(23, 20, 28, .10);
+  z-index: -1;
   pointer-events: none;
 }
 
 .key:hover {
   transform: translateY(3px);
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, .55),
-    inset 0 -3px 0 rgba(23, 20, 28, .12),
-    0 6px 0 -1px var(--side),
-    0 6px 0 1px var(--ink);
+  box-shadow: 0 2px 0 rgba(23, 20, 28, .22);
 }
 
 .key:active {
-  transform: translateY(9px);
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, .55),
-    inset 0 -3px 0 rgba(23, 20, 28, .12),
-    0 0 0 -1px var(--side),
-    0 0 0 1px var(--ink);
+  transform: translateY(6px);
+  box-shadow: none;
 }
 
 .key:focus-visible {
   outline: 3px solid var(--ink);
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 
 .key.primary {
   --top: var(--ktop);
+  --side: #C24510;
   color: var(--ktext);
 }
 
 .key.icon {
-  width: 56px;
-  height: 56px;
-  min-height: 56px;
-  padding: 0;
+  width: 58px;
+  height: 58px;
+  min-height: 58px;
+  padding: 0 0 9px 0;
   flex: 0 0 auto;
 }
 
 .key.icon svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   display: block;
 }
 
@@ -615,19 +633,22 @@ h1 {
   margin-right: var(--s-2);
 }
 
-// ---------- Contact Plate (5 Icon Keys + 4 Corner Screws) ----------
+// ---------- Contact Plate (Macro-Pad Housing: 5 Icon Keys + 4 Corner Screws) ----------
 .plate {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--s-4);
+  gap: var(--s-3);
   flex-wrap: wrap;
   background-color: var(--cream);
-  border: var(--outline);
-  border-radius: var(--radius);
-  padding: var(--s-6) var(--s-7);
-  transform: rotate(1deg);
-  filter: var(--shadow-card);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 20px 26px;
+  transform: rotate(-1.5deg);
+  box-shadow:
+    0 7px 0 var(--cream-d),
+    0 7px 0 1.5px var(--ink),
+    0 14px 28px rgba(23, 20, 28, .16);
 }
 
 .plate-screw {
@@ -635,8 +656,8 @@ h1 {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 2px solid var(--ink);
-  background-color: var(--cream-d);
+  border: 1.5px solid var(--ink);
+  background-color: #FFFFFF;
 }
 .plate-screw--tl { top: 8px; left: 8px; }
 .plate-screw--tr { top: 8px; right: 8px; }
@@ -721,35 +742,44 @@ h1 {
 
 .subscribe-embed .formkit-input {
   width: 100% !important;
-  height: 54px !important;
+  height: 58px !important;
   font: 500 18px 'Inter', sans-serif !important;
   padding: 0 var(--s-4) !important;
-  border: 2.5px solid var(--ink) !important;
-  border-radius: 14px !important;
-  background-color: var(--cream) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 10px !important;
+  background-color: #FFFFFF !important;
   color: var(--ink) !important;
 }
 
 .subscribe-embed .formkit-submit {
+  position: relative !important;
+  isolation: isolate !important;
   flex: 0 0 auto !important;
   width: auto !important;
-  height: 54px !important;
-  min-height: 54px !important;
-  margin: 0 0 9px 0 !important;
-  padding: 0 28px !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  margin: 0 0 6px 0 !important;
+  padding: 0 28px 9px 28px !important;
   font: 800 17px 'Inter', sans-serif !important;
   letter-spacing: -.01em !important;
   color: var(--ktext) !important;
-  background-color: var(--ktop) !important;
-  border: 2.5px solid var(--ink) !important;
-  border-radius: 14px !important;
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, .55),
-    inset 0 -3px 0 rgba(23, 20, 28, .12),
-    0 9px 0 -1px var(--kside),
-    0 9px 0 1px var(--ink) !important;
+  background-color: #C24510 !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 0 rgba(23, 20, 28, .22) !important;
   cursor: pointer !important;
   transition: transform var(--ease), box-shadow var(--ease) !important;
+}
+
+.subscribe-embed .formkit-submit::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 3px 6px 12px 6px !important;
+  border-radius: 7px !important;
+  background-color: var(--ktop) !important;
+  border: 1.5px solid var(--ink) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55) !important;
+  z-index: -1 !important;
 }
 
 .subscribe-embed .formkit-submit > span {
@@ -759,20 +789,12 @@ h1 {
 
 .subscribe-embed .formkit-submit:hover {
   transform: translateY(3px) !important;
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, .55),
-    inset 0 -3px 0 rgba(23, 20, 28, .12),
-    0 6px 0 -1px var(--kside),
-    0 6px 0 1px var(--ink) !important;
+  box-shadow: 0 2px 0 rgba(23, 20, 28, .22) !important;
 }
 
 .subscribe-embed .formkit-submit:active {
-  transform: translateY(9px) !important;
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, .55),
-    inset 0 -3px 0 rgba(23, 20, 28, .12),
-    0 0 0 -1px var(--kside),
-    0 0 0 1px var(--ink) !important;
+  transform: translateY(6px) !important;
+  box-shadow: none !important;
 }
 
 .subscribe-embed .formkit-powered-by-convertkit-container {
@@ -785,6 +807,14 @@ h1 {
 svg.scribble {
   position: absolute;
   pointer-events: none;
+}
+
+.patch {
+  filter:
+    drop-shadow(2px 2px 0 #FFFFFF)
+    drop-shadow(-2px -1px 0 #FFFFFF)
+    drop-shadow(0 -2px 0 #FFFFFF)
+    drop-shadow(0 4px 8px rgba(23, 20, 28, .12));
 }
 
 .p-halftone {
