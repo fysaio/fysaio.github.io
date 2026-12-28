@@ -1,0 +1,55 @@
+---
+layout: default
+theme: projects
+---
+
+{% assign project_updates = site.updates | where: "project", page.slug | sort: "date" | reverse %}
+
+<main class="sheet">
+  <svg class="scribble" style="left:-80px;top:10px;width:1500px;height:700px;z-index:0;opacity:.82" viewBox="0 0 1500 700" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="a" d="M1380 90 C1200 -20 980 60 1060 200 C1130 320 1320 240 1240 140 C1170 60 900 140 700 90"/>
+    <path class="b" d="M80 660 C-10 520 80 400 200 440 C320 480 260 600 160 580" stroke-width="10"/>
+  </svg>
+  <div class="patch p-halftone" data-torn style="left:-20px;top:40px;width:260px;height:190px;transform:rotate(-4deg);z-index:1" aria-hidden="true"></div>
+
+  <div class="wrap hero inner" style="z-index:3">
+    <div class="folder">
+      <div class="card">
+        <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
+        <span class="sticker">{{ page.status | default: "Active" }}</span>
+        <h1><span class="hl">{{ page.title | escape }}</span></h1>
+        <p class="lede">{{ page.description | escape }}</p>
+        <div class="actions">
+          <a class="key primary" href="{{ page.repo }}">View on GitHub &rarr;</a>
+          <a class="key" href="{{ '/projects/' | relative_url }}">All projects</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="strip" aria-hidden="true"><span id="ticker"></span></div>
+<div class="rim" data-rim></div>
+
+<main class="sheet sheet2 pad grid" data-torn-top style="margin-top:0">
+  <div class="wrap" style="z-index:3;position:relative">
+    <article class="article">
+      <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-3deg)" aria-hidden="true"></div>
+      <a class="back-link" href="{{ '/projects/' | relative_url }}">&larr; All projects</a>
+      {{ content }}
+      <h2>Build log</h2>
+      {% if project_updates.size > 0 %}
+        <ul class="build-log">
+          {% for item in project_updates %}
+            <li>
+              <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%d %b %Y" }}</time>
+              <span>{{ item.summary | escape }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No build log entries yet.</p>
+      {% endif %}
+    </article>
+  </div>
+</main>

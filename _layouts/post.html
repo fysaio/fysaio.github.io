@@ -8,26 +8,28 @@ theme: post
 {% assign title_words = page.title | split: " " %}
 {% assign split_at = title_words.size | minus: 2 %}
 
-<main class="sheet" style="overflow:hidden">
-  <svg class="scribble" style="left:-120px;top:0;width:1600px;height:800px;z-index:0;opacity:.82" viewBox="0 0 1600 800" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<main class="sheet">
+  <svg class="scribble" style="left:-120px;top:0;width:1600px;height:800px;z-index:0" viewBox="0 0 1600 800" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path class="a" d="M60 700 C-30 540 60 380 200 400 C340 420 320 560 200 540 C100 520 160 300 380 220 C600 140 800 180 960 120"/>
     <path class="b" d="M1400 120 C1560 200 1560 400 1420 420 C1300 440 1300 300 1400 300" stroke-width="10"/>
   </svg>
   <div class="patch p-a" data-torn style="right:20px;top:-10px;width:260px;height:170px;transform:rotate(-3deg);z-index:1" aria-hidden="true"></div>
   <div class="wrap hero inner" style="z-index:3">
-    <div class="card">
-      <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
-      <span class="tag">{{ page.tag | default: "Essay" }}</span>
-      <h1>
-        {% if title_words.size > 2 %}
-          {{ title_words | slice: 0, split_at | join: " " | escape }} <span class="hl">{{ title_words | slice: split_at, 2 | join: " " | escape }}</span>
-        {% else %}
-          <span class="hl">{{ page.title | escape }}</span>
+    <div class="folder">
+      <div class="card">
+        <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
+        <span class="tag">{{ page.tag | default: "Essay" }}</span>
+        <h1>
+          {% if title_words.size > 2 %}
+            {{ title_words | slice: 0, split_at | join: " " | escape }} <span class="hl">{{ title_words | slice: split_at, 2 | join: " " | escape }}</span>
+          {% else %}
+            <span class="hl">{{ page.title | escape }}</span>
+          {% endif %}
+        </h1>
+        {% if page.description %}
+          <p class="lede">{{ page.description | escape }}</p>
         {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="lede">{{ page.description | escape }}</p>
-      {% endif %}
+      </div>
     </div>
   </div>
 </main>
@@ -44,7 +46,7 @@ theme: post
       <div class="meta">{{ page.tag | default: "Essay" }} &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> &middot; {{ mins }} min read</div>
       {{ content }}
     </article>
-    <div style="height:90px"></div>
+    <div class="article-gap"></div>
     {% include subscribe.html %}
   </div>
 </main>
