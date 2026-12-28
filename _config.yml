@@ -10,13 +10,19 @@ lang: en
 header_pages:
   - writing.md
   - projects.md
-  - about.md
-  - contact.md
 
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  updates:
+    output: false
 
 twitter:
   username: fysaio
@@ -34,3 +40,9 @@ defaults:
       path: ""
     values:
       image: /assets/og/site-2026-12.png
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: project
+      theme: projects
