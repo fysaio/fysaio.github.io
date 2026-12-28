@@ -62,20 +62,26 @@ if (tickerEl) {
   });
 })();
 
-// Copy Discord handle to clipboard with confirmation
-document.querySelectorAll("[data-discord-copy]").forEach((btn) => {
-  const original = btn.textContent;
-  btn.addEventListener("click", () => {
-    const handle = btn.getAttribute("data-discord-copy") || "fysaio";
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(handle).catch(() => {});
-    }
-    btn.textContent = "Copied";
-    setTimeout(() => {
-      btn.textContent = original;
-    }, 1800);
+// Mobile menu toggle
+const menuBtn = document.querySelector("[data-menu-toggle]");
+const mobileMenu = document.getElementById("mobile-menu");
+if (menuBtn && mobileMenu) {
+  const closeMenu = () => {
+    mobileMenu.hidden = true;
+    menuBtn.setAttribute("aria-expanded", "false");
+  };
+  menuBtn.addEventListener("click", () => {
+    const open = mobileMenu.hidden;
+    mobileMenu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
   });
-});
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !mobileMenu.hidden) closeMenu();
+  });
+}
 
 // Show clear confirmation message after Kit form submission
 document.querySelectorAll(".subscribe-embed").forEach((wrap) => {
