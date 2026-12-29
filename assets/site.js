@@ -8,10 +8,6 @@ document.querySelectorAll(".sec.torn").forEach((el,i)=>{
   el.style.clipPath="polygon("+pts.join(",")+",100% 100%,0 100%)";
 });
 
-// Ticker
-const ticker=document.getElementById("ticker");
-if(ticker){const chunk=["TECHNOLOGY","POLICY","SYSTEMS","AFRICA","BUILD IN PUBLIC"].join("  /  ")+"  /  ";ticker.textContent=chunk.repeat(8)}
-
 // Assemble mailto links without a plain-text address in the HTML
 (function(){
   const codes=[111,108,117,119,97,102,105,115,97,121,111,56,56,56,56,64,103,109,97,105,108,46,99,111,109];

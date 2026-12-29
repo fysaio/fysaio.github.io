@@ -8,28 +8,34 @@ hero: purple
 {% assign linked_project = site.projects | where: "slug", page.project | first %}
 
 <section class="sec c-purple hero-sec">
-  <div class="deco" aria-hidden="true"><div class="patch" data-torn style="right:20px;top:-10px;width:260px;height:170px;background-color:var(--yellow);transform:rotate(-3deg)"></div></div>
-  <div class="wrap" style="padding-top:var(--s7);padding-bottom:var(--s8)">
-    <span class="tag" style="background:var(--yellow)">{{ page.tag | default: "Essay" }}</span>
-    <h1 style="margin-top:var(--s4);max-width:16ch;font-size:clamp(38px,6vw,72px)">{{ page.title | escape }}</h1>
+  <div class="deco" aria-hidden="true">
+    <svg style="right:-100px;bottom:-20px;width:320px" viewBox="0 0 360 240" fill="none" stroke="#6B2FD0" stroke-width="12" stroke-linecap="round"><path d="M30 190C90 50 200 40 240 130s80 50 100-40"/></svg>
+    <div class="patch" data-torn style="right:-110px;top:-20px;width:240px;height:150px;background-color:var(--yellow);transform:rotate(-3deg)"></div>
+  </div>
+  <div class="wrap">
+    <h1 style="max-width:16ch;font-size:clamp(38px,6vw,72px)">{{ page.title | escape }}</h1>
     {% if page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}
   </div>
 </section>
 
-<section class="sec c-pink torn" style="padding-top:var(--s8)">
+<section class="sec c-pink torn">
+  <div class="deco" aria-hidden="true">
+    <svg style="left:-70px;top:40px;width:340px" viewBox="0 0 340 260" fill="none" stroke="#6B2FD0" stroke-width="12" stroke-linecap="round"><path d="M30 220C80 70 190 40 230 140s80 50 100-30"/></svg>
+    <div class="patch" data-torn style="right:-40px;top:30px;width:240px;height:170px;background-color:var(--yellow);transform:rotate(5deg)"></div>
+    <div class="patch" data-torn style="left:-40px;bottom:40px;width:220px;height:150px;background-color:var(--mint);transform:rotate(-4deg)"></div>
+  </div>
   <div class="wrap">
-    <article class="article">
+    <article class="article card">
       <a class="back-link" href="{{ '/writing/' | relative_url }}">{% include icons.html name="arrow-left" px="15" %} Back to writing</a>
-      <div class="meta">{{ page.tag | default: "Essay" }} &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> &middot; {{ mins }} min read</div>
+      <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> &middot; {{ mins }} min read</div>
       {{ content }}
       {% if linked_project %}
       <hr>
       <p><a class="key go sm" href="{{ '/projects/' | relative_url }}" style="text-decoration:none"><span>See {{ linked_project.title }} {% include icons.html name="arrow-right" px="16" %}</span></a></p>
       {% endif %}
     </article>
-    <div class="folder" style="margin-top:var(--s8);max-width:760px;margin-left:auto;margin-right:auto">
-      <i class="sheet2"></i>
-      <div class="back">{% include subscribe.html %}</div>
+    <div class="card" style="margin-top:var(--s5);max-width:760px;margin-left:auto;margin-right:auto">
+      {% include subscribe.html %}
     </div>
   </div>
 </section>
