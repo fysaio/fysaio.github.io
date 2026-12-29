@@ -1,0 +1,15 @@
+{%- comment -%} Sets `ordered_posts`: newest first, hides placeholder posts. Include with {% include visible-posts.html %} then use ordered_posts. {%- endcomment -%}
+{% assign visible_posts = "" | split: "" %}
+{% for post in site.posts %}
+  {% unless post.title == "First post" or post.content contains "your text here" %}
+    {% assign visible_posts = visible_posts | push: post %}
+  {% endunless %}
+{% endfor %}
+{% assign grouped_posts = visible_posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" %}
+{% assign ordered_posts = "" | split: "" %}
+{% for day in grouped_posts %}
+  {% assign day_posts = day.items | sort: "title" %}
+  {% for p in day_posts %}
+    {% assign ordered_posts = ordered_posts | push: p %}
+  {% endfor %}
+{% endfor %}

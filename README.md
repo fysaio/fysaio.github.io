@@ -1,6 +1,6 @@
 # fysaio.github.io
 
-Personal site and writing by Praise Oluwafisayo Omosanya.
+Personal site and writing by Fisayo Omosanya.
 
 ## Local development
 

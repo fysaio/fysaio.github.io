@@ -1,11 +1,22 @@
 <header>
   <div class="wrap">
-    <a class="logo" rel="author" href="{{ '/' | relative_url }}">{{ site.handle | default: "fysaio" }}</a>
-    <nav aria-label="Primary">
+    <a class="logo" rel="author" href="{{ '/' | relative_url }}">Fisayo Omosanya</a>
+    <nav class="nav-desktop" aria-label="Primary">
       <a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' or page.layout == 'post' %} class="on"{% endif %}>Writing</a>
       <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} class="on"{% endif %}>Projects</a>
-      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="on"{% endif %}>About</a>
-      <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} class="on"{% endif %}>Contact</a>
+      <a class="key go sm" href="{{ '/#subscribe' | relative_url }}"><span>Subscribe</span></a>
     </nav>
+    <button type="button" class="key sm nav-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span>Menu</span></button>
   </div>
 </header>
+<div id="mobile-menu" class="sheetnav" hidden>
+  <div class="top">
+    <a class="logo" href="{{ '/' | relative_url }}">Fisayo Omosanya</a>
+    <button type="button" class="key sm" data-menu-close><span>Close</span></button>
+  </div>
+  <a class="big" href="{{ '/writing/' | relative_url }}">Writing</a>
+  <a class="big" href="{{ '/projects/' | relative_url }}">Projects</a>
+  <a class="big" href="{{ '/#about' | relative_url }}">About</a>
+  <a class="big" href="{{ '/#contact' | relative_url }}">Contact</a>
+  <a class="key go" href="{{ '/#subscribe' | relative_url }}"><span>Subscribe</span></a>
+</div>

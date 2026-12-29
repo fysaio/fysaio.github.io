@@ -1,7 +1,6 @@
-<div class="subscribe card{% if include.first %} subscribe--first{% endif %}">
-  <div class="tape" style="right:30px;top:-18px;transform:rotate(-7deg);width:100px" aria-hidden="true"></div>
-  <h2>{{ include.heading | default: "Get new posts by email" }}</h2>
-  <p>One email when I publish. Nothing else.</p>
+<div class="subscribe" id="subscribe">
+  <h2 style="font-size:clamp(28px,3.6vw,40px)">{{ include.heading | default: "Get new essays by email" }}</h2>
+  <p class="lede" style="margin-top:var(--s2)">One email when I publish. Nothing else.</p>
   <div class="subscribe-embed">
     <script async data-uid="ef8f6b079d" src="https://oluwafisayo.kit.com/ef8f6b079d/index.js"></script>
   </div>

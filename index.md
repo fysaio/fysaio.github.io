@@ -1,105 +1,116 @@
 ---
 layout: default
-theme: home
-description: "Praise Oluwafisayo Omosanya is a software developer and writer. Open-source projects and essays on technology, policy and Africa's digital economy."
+title: "Fisayo Omosanya | Software, policy, Africa"
+hero: yellow
+description: "Fisayo Omosanya (Praise Oluwafisayo Omosanya) is a software developer and writer from Nigeria. Open-source projects and essays on technology, policy and Africa's digital economy."
 ---
+{% include visible-posts.html %}
+{% assign latest_project = site.projects | sort: "date" | reverse | first %}
 
-<main class="sheet" style="overflow:hidden">
-  <svg class="scribble" style="left:-140px;top:-30px;width:1700px;height:860px;z-index:0;opacity:.82" viewBox="0 0 1700 860" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path class="a" d="M90 760 C-40 560 10 300 190 200 C330 120 470 190 430 330 C390 470 200 440 240 300 C280 170 520 60 760 90"/>
-    <path class="a" d="M1180 820 C1330 740 1500 780 1560 650 C1620 520 1480 430 1400 520 C1330 600 1450 700 1560 640" stroke-width="10"/>
-  </svg>
-  <div class="patch p-cream" data-torn style="left:-30px;top:430px;width:210px;height:150px;transform:rotate(-3deg);z-index:1" aria-hidden="true">
-    <svg class="hatch" width="100%" height="100%" viewBox="0 0 210 150">
-      <path d="M34 56 l12 -26 M66 56 l12 -26 M98 56 l12 -26 M130 56 l12 -26 M162 56 l12 -26 M28 94 l12 -26 M60 94 l12 -26 M92 94 l12 -26 M124 94 l12 -26 M156 94 l12 -26 M22 132 l12 -26 M54 132 l12 -26 M86 132 l12 -26 M118 132 l12 -26 M150 132 l12 -26 " stroke-width="5" stroke-linecap="round" fill="none"/>
-    </svg>
+<section class="sec c-yellow hero-sec">
+  <div class="deco" aria-hidden="true">
+    <svg style="left:-120px;top:60px;width:560px" viewBox="0 0 560 400" fill="none" stroke="#6B2FD0" stroke-width="14" stroke-linecap="round"><path d="M60 330C-30 220 30 80 150 60c110-18 160 60 90 120S60 260 120 140"/></svg>
+    <div class="patch dots" data-torn style="right:-30px;top:10px;width:300px;height:210px;background-color:var(--sky);transform:rotate(3deg)"></div>
+    <div class="patch" data-torn style="left:-30px;bottom:50px;width:200px;height:130px;background-color:var(--cream);transform:rotate(-4deg)"></div>
   </div>
-  <div class="patch p-halftone" data-torn style="right:-20px;top:-10px;width:300px;height:230px;transform:rotate(2deg);z-index:1" aria-hidden="true"></div>
-
-  <div class="wrap hero" style="z-index:3">
-    <div class="card">
-      <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
-      <div class="hero-grid">
-        <div>
-          <span class="tag">Technologist</span>
-          <h1>Praise Oluwafisayo Omosanya</h1>
-          <p class="lede">Software developer and writer. I build open-source software and write essays on technology, policy and Africa's digital economy.</p>
-          <div class="actions">
-            <a class="key primary" href="{{ '/writing/' | relative_url }}">Read writing &rarr;</a>
-            <a class="key" href="{{ '/projects/' | relative_url }}">Projects</a>
+  <div class="wrap" style="padding-top:var(--s7);padding-bottom:var(--s8)">
+    <div class="folder">
+      <i class="sheet2"></i>
+      <div class="tape" style="right:-28px;top:20px;transform:rotate(14deg)" aria-hidden="true"></div>
+      <div class="back">
+        <div class="hero-grid">
+          <div>
+            <span class="tag">Developer and writer</span>
+            <h1 style="margin-top:var(--s4)">Fisayo Omosanya</h1>
+            <p class="lede">I build open-source software and write about technology, policy and Africa's digital economy.</p>
+            <div class="actions">
+              <a class="key go" href="{{ '/writing/' | relative_url }}"><span>Read my writing &rarr;</span></a>
+              <a class="key" href="{{ '/projects/' | relative_url }}"><span>See projects</span></a>
+            </div>
           </div>
-        </div>
-        <div class="portrait">
-          <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-5deg);width:110px" aria-hidden="true"></div>
-          <img src="{{ '/assets/me-ink.png' | relative_url }}" alt="Illustrated portrait of Praise Omosanya" width="250" height="319" fetchpriority="high">
+          <div class="portrait">
+            <div class="tape" style="left:50%;top:-18px;margin-left:-55px;transform:rotate(-5deg)" aria-hidden="true"></div>
+            <img src="{{ '/assets/me-ink.png' | relative_url }}" alt="Illustrated portrait of Fisayo Omosanya" width="240" height="306" fetchpriority="high">
+          </div>
         </div>
       </div>
     </div>
   </div>
-</main>
+</section>
 
-<div class="strip" aria-hidden="true"><span id="ticker"></span></div>
-<div class="rim" data-rim></div>
+<div class="strip-wrap" aria-hidden="true"><div class="strip"><span id="ticker"></span></div></div>
 
-{% assign visible_posts = "" | split: "" %}
-{% for post in site.posts %}
-  {% unless post.title == "First post" or post.content contains "your text here" %}
-    {% assign visible_posts = visible_posts | push: post %}
-  {% endunless %}
-{% endfor %}
-{% assign grouped_posts = visible_posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" %}
-{% assign ordered_posts = "" | split: "" %}
-{% for day in grouped_posts %}
-  {% assign day_posts = day.items | sort: "title" %}
-  {% for p in day_posts %}
-    {% assign ordered_posts = ordered_posts | push: p %}
-  {% endfor %}
-{% endfor %}
-
-<section class="sheet sheet2 pad" data-torn-top>
-  <svg class="scribble" style="left:-120px;top:20px;width:1500px;height:560px;z-index:0;opacity:.82" viewBox="0 0 1500 560" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path class="b" d="M40 120 C200 -30 420 20 400 170 C380 330 120 330 150 190 C180 60 520 40 760 150 C980 250 1120 80 1300 120 C1460 160 1480 330 1330 420"/>
-  </svg>
-  <div class="patch p-b" data-torn style="right:-60px;bottom:10px;width:380px;height:360px;transform:rotate(-7deg);z-index:1" aria-hidden="true">
-    <svg class="hatch" width="100%" height="100%" viewBox="0 0 380 360">
-      <path d="M34 56 l12 -26 M66 56 l12 -26 M98 56 l12 -26 M130 56 l12 -26 M162 56 l12 -26 M194 56 l12 -26 M28 94 l12 -26 M60 94 l12 -26 M92 94 l12 -26 M124 94 l12 -26 M156 94 l12 -26 M188 94 l12 -26 M22 132 l12 -26 M54 132 l12 -26 M86 132 l12 -26 M118 132 l12 -26 M150 132 l12 -26 M182 132 l12 -26 M16 170 l12 -26 M48 170 l12 -26 M80 170 l12 -26 M112 170 l12 -26 M144 170 l12 -26 M176 170 l12 -26 " stroke-width="5" stroke-linecap="round" fill="none"/>
-    </svg>
-  </div>
-  <div class="patch p-c" data-torn style="left:-50px;bottom:-40px;width:260px;height:190px;transform:rotate(4deg);z-index:1" aria-hidden="true"></div>
-  <svg class="decor" style="right:70px;top:40px;width:300px;z-index:2;transform:rotate(-8deg)" viewBox="0 0 330 120" aria-hidden="true">
-    <g stroke="#17141C" stroke-width="2.4" stroke-linejoin="round">
-      <path d="M2 40 L0 62 Q0 72 10 72 H100 Q110 72 110 62 L108 40 Z" fill="#2B63E8"/>
-      <path d="M16 6 H94 Q102 6 104 14 L108 36 Q109 42 102 42 H8 Q1 42 2 36 L6 14 Q8 6 16 6 Z" fill="#F3ECD9"/>
-      <g transform="translate(110 0)">
-        <path d="M2 40 L0 62 Q0 72 10 72 H100 Q110 72 110 62 L108 40 Z" fill="#2B63E8"/>
-        <path d="M16 6 H94 Q102 6 104 14 L108 36 Q109 42 102 42 H8 Q1 42 2 36 L6 14 Q8 6 16 6 Z" fill="#F3ECD9"/>
-      </g>
-      <g transform="translate(220 0)">
-        <path d="M2 40 L0 62 Q0 72 10 72 H100 Q110 72 110 62 L108 40 Z" fill="#2B63E8"/>
-        <path d="M16 6 H94 Q102 6 104 14 L108 36 Q109 42 102 42 H8 Q1 42 2 36 L6 14 Q8 6 16 6 Z" fill="#FF6A2B"/>
-      </g>
-    </g>
-    <text x="55" y="34" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#17141C">&lt;/&gt;</text>
-    <text x="165" y="34" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#17141C">&gt;_</text>
-    <text x="275" y="34" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#17141C">&nearr;</text>
-  </svg>
-
+{% if latest_project %}
+<section class="sec c-blue torn">
+  <div class="deco" aria-hidden="true"><div class="patch" data-torn style="right:-60px;bottom:-30px;width:280px;height:200px;background-color:var(--yellow);transform:rotate(-6deg)"></div></div>
   <div class="wrap">
-    {% if ordered_posts.size > 0 %}
-    <div class="section-head">
-      <span class="tag">Latest writing</span>
+    <div class="head"><h2 style="color:var(--cream)">Latest project</h2><a class="key sm" href="{{ '/projects/' | relative_url }}"><span>All projects &rarr;</span></a></div>
+    <div class="folder">
+      <i class="sheet2"></i>
+      <div class="back proj-head" style="margin:0;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:var(--s3)">
+          <span class="sticker">{{ latest_project.status }}</span>
+          <h3 style="font-size:36px;letter-spacing:-.03em;font-weight:800;line-height:1">{{ latest_project.title }}</h3>
+          <p style="color:var(--ink2);max-width:34em">{{ latest_project.tagline }}</p>
+        </div>
+        <a class="key go" href="{{ '/projects/' | relative_url }}"><span>See the project &rarr;</span></a>
+      </div>
     </div>
-    <div class="slabs">
-      {% for post in ordered_posts limit:2 %}
-        {% include post-card.html post=post %}
-      {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if ordered_posts.size > 0 %}
+<section class="sec c-purple torn">
+  <div class="wrap">
+    <div class="head"><h2>Latest writing</h2><a class="key sm" href="{{ '/writing/' | relative_url }}"><span>All essays &rarr;</span></a></div>
+    <div class="grid2">
+      {% for post in ordered_posts limit:2 %}{% include post-card.html post=post %}{% endfor %}
     </div>
-    {% endif %}
-    {% if ordered_posts.size > 0 %}
-      {% include subscribe.html %}
-    {% else %}
-      {% include subscribe.html first=true %}
-    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="sec c-mint torn" id="about">
+  <div class="wrap">
+    <div class="folder">
+      <i class="sheet2"></i>
+      <div class="back about">
+        <span class="tag">About me</span>
+        <h2 style="margin:var(--s3) 0 var(--s5)">The person behind the writing</h2>
+        <p>I'm Fisayo Omosanya, a software developer and writer from Nigeria. My full name is Praise Oluwafisayo Omosanya, but everyone calls me Fisayo.</p>
+        <p>I build open-source software in public and write about technology, policy, leadership and Africa's digital economy. This site is where the work and the thinking live.</p>
+        <p>Music runs through everything I do. Jazz and blues first. Then African soul and indigenous African sounds: juju, highlife, Fuji. And Afrobeats, always.</p>
+        <p>I love film, and African cinema runs deep for me: Kunle Afolayan, Kemi Adetiba, Tunde Kelani, Mati Diop, Abderrahmane Sissako, Youssef Chahine. I also follow Nolan, Villeneuve and Fincher. A good film and good food is how I switch off after a long month.</p>
+        <p>I love motorsport and fast cars. I love travelling, new places and new people, and a long conversation about tech, life, philosophy, love and policy that lasts as long as it wants to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec c-yellow torn">
+  <div class="wrap" style="max-width:760px">
+    <div class="folder">
+      <i class="sheet2"></i>
+      <div class="back">{% include subscribe.html %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec c-pink torn" id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p class="lede">Building something in Africa? Working on policy? Think I'm wrong? Find me where you already are.</p>
+    <div style="margin-top:var(--s6)">
+      <div class="plate">
+        <i></i><i></i><i></i><i></i>
+        <a class="key ico sm" href="https://x.com/fysaio" aria-label="X on x.com/fysaio" title="X" rel="me"><span>{% include icons.html name="x" px="22" %}</span></a>
+        <a class="key ico sm" href="https://github.com/fysaio" aria-label="GitHub" title="GitHub" rel="me"><span>{% include icons.html name="github" px="22" %}</span></a>
+        <a class="key ico sm" href="https://www.instagram.com/fysaioo/" aria-label="Instagram" title="Instagram" rel="me"><span>{% include icons.html name="instagram" px="22" %}</span></a>
+        <a class="key ico sm" href="https://discord.com/users/1378437600699879596" aria-label="Discord" title="Discord" rel="me"><span>{% include icons.html name="discord" px="22" %}</span></a>
+        <a class="key ico sm go" data-email-link href="#contact" aria-label="Email Fisayo" title="Email"><span>{% include icons.html name="mail" px="22" %}</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
