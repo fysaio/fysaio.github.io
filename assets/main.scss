@@ -174,7 +174,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
   .grid2{grid-template-columns:1fr;gap:var(--s5)}
   .actions .key{flex:1 1 100%}.actions .key>span{width:auto}
   .folder .back{padding:var(--s5)}
-  .plate{padding:var(--s5) var(--s4);gap:6px;flex-wrap:nowrap;width:100%;justify-content:space-between}
+  .plate{padding:var(--s5) var(--s4);gap:var(--s2);flex-wrap:nowrap;justify-content:center;max-width:100%}
   .plate .key.ico>span{width:42px;min-height:42px;margin:0 3px}.plate .key svg{width:20px;height:20px}
   .proj-head .keys{width:100%}
   .article{padding:var(--s5) var(--s4) var(--s6)}.article p,.article ul,.article ol{font-size:17px}
