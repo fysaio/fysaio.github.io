@@ -24,7 +24,7 @@ description: "Fisayo Omosanya (Praise Oluwafisayo Omosanya) is a software develo
             <h1 style="margin-top:var(--s4)">Fisayo Omosanya</h1>
             <p class="lede">I build open-source software and write about technology, policy and Africa's digital economy.</p>
             <div class="actions">
-              <a class="key go" href="{{ '/writing/' | relative_url }}"><span>Read my writing &rarr;</span></a>
+              <a class="key go" href="{{ '/writing/' | relative_url }}"><span>Read my writing {% include icons.html name="arrow-right" px="18" %}</span></a>
               <a class="key" href="{{ '/projects/' | relative_url }}"><span>See projects</span></a>
             </div>
           </div>
@@ -44,7 +44,7 @@ description: "Fisayo Omosanya (Praise Oluwafisayo Omosanya) is a software develo
 <section class="sec c-blue torn">
   <div class="deco" aria-hidden="true"><div class="patch" data-torn style="right:-60px;bottom:-30px;width:280px;height:200px;background-color:var(--yellow);transform:rotate(-6deg)"></div></div>
   <div class="wrap">
-    <div class="head"><h2 style="color:var(--cream)">Latest project</h2><a class="key sm" href="{{ '/projects/' | relative_url }}"><span>All projects &rarr;</span></a></div>
+    <div class="head"><h2 style="color:var(--cream)">Latest project</h2><a class="key sm" href="{{ '/projects/' | relative_url }}"><span>All projects {% include icons.html name="arrow-right" px="16" %}</span></a></div>
     <div class="folder">
       <i class="sheet2"></i>
       <div class="back proj-head" style="margin:0;align-items:center">
@@ -53,7 +53,7 @@ description: "Fisayo Omosanya (Praise Oluwafisayo Omosanya) is a software develo
           <h3 style="font-size:36px;letter-spacing:-.03em;font-weight:800;line-height:1">{{ latest_project.title }}</h3>
           <p style="color:var(--ink2);max-width:34em">{{ latest_project.tagline }}</p>
         </div>
-        <a class="key go" href="{{ '/projects/' | relative_url }}"><span>See the project &rarr;</span></a>
+        <a class="key go" href="{{ '/projects/' | relative_url }}"><span>See the project {% include icons.html name="arrow-right" px="18" %}</span></a>
       </div>
     </div>
   </div>
@@ -63,7 +63,7 @@ description: "Fisayo Omosanya (Praise Oluwafisayo Omosanya) is a software develo
 {% if ordered_posts.size > 0 %}
 <section class="sec c-purple torn">
   <div class="wrap">
-    <div class="head"><h2>Latest writing</h2><a class="key sm" href="{{ '/writing/' | relative_url }}"><span>All essays &rarr;</span></a></div>
+    <div class="head"><h2>Latest writing</h2><a class="key sm" href="{{ '/writing/' | relative_url }}"><span>All essays {% include icons.html name="arrow-right" px="16" %}</span></a></div>
     <div class="grid2">
       {% for post in ordered_posts limit:2 %}{% include post-card.html post=post %}{% endfor %}
     </div>

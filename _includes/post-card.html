@@ -2,5 +2,5 @@
   <span class="meta">{{ include.post.tag | default: "Essay" }} &middot; {{ include.post.date | date: "%d %b %Y" }}</span>
   <h3>{{ include.post.title | escape }}</h3>
   <p>{{ include.post.description | default: include.post.excerpt | strip_html | truncatewords: 24 }}</p>
-  <span class="tag" style="background:var(--yellow)">Read &rarr;</span>
+  <span class="tag" style="background:var(--yellow)">Read {% include icons.html name="arrow-right" px="14" %}</span>
 </a>
