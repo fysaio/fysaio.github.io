@@ -1,7 +1,0 @@
----
-layout: default
-title: Contact
-permalink: /contact/
-redirect_to: /#contact
-sitemap: false
----

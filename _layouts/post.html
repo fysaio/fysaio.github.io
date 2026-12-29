@@ -1,44 +1,55 @@
 ---
 layout: default
-hero: purple
+theme: post
 ---
 {% assign words = page.content | number_of_words %}
 {% assign mins = words | plus: 219 | divided_by: 220 %}
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-{% assign linked_project = site.projects | where: "slug", page.project | first %}
+{% assign title_words = page.title | split: " " %}
+{% assign split_at = title_words.size | minus: 2 %}
 
-<section class="sec c-purple hero-sec">
-  <div class="deco" aria-hidden="true">
-    <svg style="right:-100px;bottom:-20px;width:320px" viewBox="0 0 360 240" fill="none" stroke="#6B2FD0" stroke-width="12" stroke-linecap="round"><path d="M30 190C90 50 200 40 240 130s80 50 100-40"/></svg>
-    <div class="patch" data-torn style="right:-110px;top:-20px;width:240px;height:150px;background-color:var(--yellow);transform:rotate(-3deg)"></div>
-  </div>
-  <div class="wrap">
-    <h1 style="max-width:16ch;font-size:clamp(38px,6vw,72px)">{{ page.title | escape }}</h1>
-    {% if page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}
-  </div>
-</section>
-
-<section class="sec c-pink torn">
-  <div class="deco" aria-hidden="true">
-    <svg style="left:-70px;top:40px;width:340px" viewBox="0 0 340 260" fill="none" stroke="#6B2FD0" stroke-width="12" stroke-linecap="round"><path d="M30 220C80 70 190 40 230 140s80 50 100-30"/></svg>
-    <div class="patch" data-torn style="right:-40px;top:30px;width:240px;height:170px;background-color:var(--yellow);transform:rotate(5deg)"></div>
-    <div class="patch" data-torn style="left:-40px;bottom:40px;width:220px;height:150px;background-color:var(--mint);transform:rotate(-4deg)"></div>
-  </div>
-  <div class="wrap">
-    <article class="article card">
-      <a class="back-link" href="{{ '/writing/' | relative_url }}">{% include icons.html name="arrow-left" px="15" %} Back to writing</a>
-      <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> &middot; {{ mins }} min read</div>
-      {{ content }}
-      {% if linked_project %}
-      <hr>
-      <p><a class="key go sm" href="{{ '/projects/' | relative_url }}" style="text-decoration:none"><span>See {{ linked_project.title }} {% include icons.html name="arrow-right" px="16" %}</span></a></p>
-      {% endif %}
-    </article>
-    <div class="card" style="margin-top:var(--s5);max-width:760px;margin-left:auto;margin-right:auto">
-      {% include subscribe.html %}
+<main class="sheet">
+  <svg class="scribble" style="left:-120px;top:0;width:1600px;height:800px;z-index:0" viewBox="0 0 1600 800" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="a" d="M60 700 C-30 540 60 380 200 400 C340 420 320 560 200 540 C100 520 160 300 380 220 C600 140 800 180 960 120"/>
+    <path class="b" d="M1400 120 C1560 200 1560 400 1420 420 C1300 440 1300 300 1400 300" stroke-width="10"/>
+  </svg>
+  <div class="patch p-a" data-torn style="right:20px;top:-10px;width:260px;height:170px;transform:rotate(-3deg);z-index:1" aria-hidden="true"></div>
+  <div class="wrap hero inner" style="z-index:3">
+    <div class="folder">
+      <div class="card">
+        <div class="tape" style="right:-34px;top:-10px;transform:rotate(14deg)" aria-hidden="true"></div>
+        <span class="tag">{{ page.tag | default: "Essay" }}</span>
+        <h1>
+          {% if title_words.size > 2 %}
+            {{ title_words | slice: 0, split_at | join: " " | escape }} <span class="hl">{{ title_words | slice: split_at, 2 | join: " " | escape }}</span>
+          {% else %}
+            <span class="hl">{{ page.title | escape }}</span>
+          {% endif %}
+        </h1>
+        {% if page.description %}
+          <p class="lede">{{ page.description | escape }}</p>
+        {% endif %}
+      </div>
     </div>
   </div>
-</section>
+</main>
+
+<div class="strip" aria-hidden="true"><span id="ticker"></span></div>
+<div class="rim" data-rim></div>
+
+<main class="sheet sheet2 pad grid" data-torn-top style="margin-top:0">
+  <div class="patch p-b" data-torn style="right:-50px;top:40px;width:260px;height:200px;transform:rotate(5deg);z-index:1" aria-hidden="true"></div>
+  <div class="wrap" style="z-index:3;position:relative">
+    <article class="article">
+      <div class="tape" style="left:50%;top:-20px;margin-left:-60px;transform:rotate(-3deg)" aria-hidden="true"></div>
+      <a class="back-link" href="{{ '/writing/' | relative_url }}">&larr; Back to writing</a>
+      <div class="meta">{{ page.tag | default: "Essay" }} &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> &middot; {{ mins }} min read</div>
+      {{ content }}
+    </article>
+    <div class="article-gap"></div>
+    {% include subscribe.html %}
+  </div>
+</main>
 
 <script type="application/ld+json">
 {
@@ -49,7 +60,24 @@ hero: purple
   "datePublished": "{{ page.date | date_to_xmlschema }}",
   "dateModified": "{{ page.date | date_to_xmlschema }}",
   "image": "{{ page.image | default: site.defaults[0].values.image | absolute_url }}",
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "{{ page.url | absolute_url }}"},
-  "author": {"@id": "https://fysaio.github.io/#person", "@type": "Person", "name": "Fisayo Omosanya", "alternateName": ["Praise Oluwafisayo Omosanya", "Praise Omosanya", "Oluwafisayo Omosanya", "Praise Oluwafisayo"], "url": "https://fysaio.github.io/"}
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ page.url | absolute_url }}"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://fysaio.github.io/#person",
+    "name": "Praise Oluwafisayo Omosanya",
+    "alternateName": ["Praise Omosanya", "Oluwafisayo Omosanya", "Fisayo Omosanya", "Praise Oluwafisayo"],
+    "url": "https://fysaio.github.io/",
+    "image": "https://fysaio.github.io/assets/me-ink.png",
+    "jobTitle": "Software developer and writer",
+    "description": "Software developer and writer. Builds open-source software and writes about technology, policy and Africa's digital economy.",
+    "sameAs": [
+      "https://github.com/fysaio",
+      "https://x.com/fysaio",
+      "https://www.instagram.com/fysaioo/"
+    ]
+  }
 }
 </script>

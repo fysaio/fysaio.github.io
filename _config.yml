@@ -1,11 +1,15 @@
-title: "Fisayo Omosanya"
+title: "Praise Oluwafisayo Omosanya"
 tagline: "Software, policy, Africa"
 handle: fysaio
-author: "Fisayo Omosanya"
+author: "Praise Oluwafisayo Omosanya"
 description: "I build open-source software in public and write essays on technology, policy, systems, and where Africa's digital economy should go."
 url: https://fysaio.github.io
 baseurl: ""
 lang: en
+
+header_pages:
+  - writing.md
+  - projects.md
 
 plugins:
   - jekyll-feed
@@ -15,14 +19,17 @@ plugins:
 
 collections:
   projects:
-    output: false   # projects are shown on /projects/, there are no per-project pages
+    output: true
+    permalink: /projects/:name/
+  updates:
+    output: false
 
 twitter:
   username: fysaio
   card: summary_large_image
 
 social:
-  name: Fisayo Omosanya
+  name: Praise Oluwafisayo Omosanya
   links:
     - https://x.com/fysaio
     - https://github.com/fysaio
@@ -35,7 +42,7 @@ defaults:
       image: /assets/og/site-2026-12.png
   - scope:
       path: ""
-      type: "posts"
+      type: "projects"
     values:
-      layout: post
-      hero: purple
+      layout: project
+      theme: projects
