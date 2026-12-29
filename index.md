@@ -118,33 +118,5 @@ description: "Fisayo Omosanya, also known as Praise Omosanya (Praise Oluwafisayo
   </div>
 </section>
 
-    <section class="home-section" id="contact">
-      <div class="section-head">
-        <h2 class="section-title">Contact</h2>
-      </div>
-      <p class="lede" style="margin-bottom:24px">Building something in Africa? Working on policy? Think I'm wrong? Find me wherever you already are. I read everything.</p>
-      <div class="plate">
-        <span class="plate-screw plate-screw--tl" aria-hidden="true"></span>
-        <span class="plate-screw plate-screw--tr" aria-hidden="true"></span>
-        <span class="plate-screw plate-screw--bl" aria-hidden="true"></span>
-        <span class="plate-screw plate-screw--br" aria-hidden="true"></span>
-        <a class="key icon" href="https://x.com/fysaio" aria-label="X (@fysaio)" title="X (@fysaio)">{% include icons.html name="x" %}</a>
-        <a class="key icon" href="https://github.com/fysaio" aria-label="GitHub (fysaio)" title="GitHub (fysaio)">{% include icons.html name="github" %}</a>
-        <a class="key icon" href="https://www.instagram.com/fysaioo/" aria-label="Instagram (@fysaioo)" title="Instagram (@fysaioo)">{% include icons.html name="instagram" %}</a>
-        <a class="key icon" href="https://discord.com/users/1378437600699879596" aria-label="Discord (fysaio)" title="Discord (fysaio)">{% include icons.html name="discord" %}</a>
-        <a class="key icon primary" href="#contact" data-email-link aria-label="Email Praise Omosanya" title="Email Praise Omosanya">{% include icons.html name="mail" %}</a>
-      </div>
-    </section>
-  </div>
-</main>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Praise Oluwafisayo Omosanya",
-  "alternateName": ["Praise Omosanya", "Fisayo Omosanya"],
-  "url": "https://fysaio.github.io/"
-}
-</script>
+{% include website-jsonld.html %}
 {% include person-jsonld.html %}
