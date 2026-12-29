@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
   {%- include head.html -%}
-  <body>
-    <div class="topbar c-{{ page.hero | default: 'yellow' }}">
-      {%- include header.html -%}
-    </div>
-    <main>
+  <body data-theme="{{ page.theme | default: layout.theme | default: 'home' }}">
+    {%- include header.html -%}
     {{ content }}
-    </main>
     {%- include footer.html -%}
   </body>
 </html>

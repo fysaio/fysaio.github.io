@@ -1,15 +1,13 @@
-<footer>
+<footer data-torn-top>
   <div class="wrap">
-    <span>&copy; {{ site.time | date: "%Y" }} Fisayo Omosanya</span>
-    {% unless page.url == '/' %}
-    <span class="footer-icons">
-      <a href="https://x.com/fysaio" aria-label="X" title="X" rel="me">{% include icons.html name="x" px="22" %}</a>
-      <a href="https://github.com/fysaio" aria-label="GitHub" title="GitHub" rel="me">{% include icons.html name="github" px="22" %}</a>
-      <a href="https://www.instagram.com/fysaioo/" aria-label="Instagram" title="Instagram" rel="me">{% include icons.html name="instagram" px="22" %}</a>
-      <a href="https://discord.com/users/1378437600699879596" aria-label="Discord" title="Discord" rel="me">{% include icons.html name="discord" px="22" %}</a>
-      <a data-email-link href="{{ '/#contact' | relative_url }}" aria-label="Email Fisayo" title="Email">{% include icons.html name="mail" px="22" %}</a>
+    <span>&copy; {{ site.time | date: "%Y" }} Praise Oluwafisayo Omosanya</span>
+    <span class="footer-icons" aria-label="Social links">
+      <a href="https://x.com/fysaio" aria-label="X (@fysaio)" title="X (@fysaio)">{% include icons.html name="x" px="20" %}</a>
+      <a href="https://github.com/fysaio" aria-label="GitHub (fysaio)" title="GitHub (fysaio)">{% include icons.html name="github" px="20" %}</a>
+      <a href="https://www.instagram.com/fysaioo/" aria-label="Instagram (@fysaioo)" title="Instagram (@fysaioo)">{% include icons.html name="instagram" px="20" %}</a>
+      <a href="https://discord.com/users/1378437600699879596" aria-label="Discord (fysaio)" title="Discord (fysaio)">{% include icons.html name="discord" px="20" %}</a>
+      <a data-email-link href="{{ '/#contact' | relative_url }}" aria-label="Email Praise Omosanya" title="Email Praise Omosanya">{% include icons.html name="mail" px="20" %}</a>
     </span>
-    {% endunless %}
   </div>
 </footer>
-<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/paper.js' | relative_url }}" defer></script>
