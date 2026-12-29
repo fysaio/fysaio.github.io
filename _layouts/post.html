@@ -2,10 +2,29 @@
 layout: default
 hero: purple
 ---
+{% include visible-posts.html %}
 {% assign words = page.content | number_of_words %}
 {% assign mins = words | plus: 219 | divided_by: 220 %}
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
-{% assign linked_project = site.projects | where: "slug", page.project | first %}
+{% assign next_post = nil %}
+{% assign take_next = false %}
+{% for p in ordered_posts %}
+  {% if take_next %}
+    {% assign next_post = p %}
+    {% break %}
+  {% endif %}
+  {% if p.url == page.url %}
+    {% assign take_next = true %}
+  {% endif %}
+{% endfor %}
+{% if next_post == nil and ordered_posts.size > 1 %}
+  {% for p in ordered_posts %}
+    {% if p.url != page.url %}
+      {% assign next_post = p %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
 
 <section class="sec c-purple hero-sec">
   <div class="deco" aria-hidden="true">
@@ -29,11 +48,13 @@ hero: purple
       <a class="back-link" href="{{ '/writing/' | relative_url }}">{% include icons.html name="arrow-left" px="15" %} Back to writing</a>
       <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> &middot; {{ mins }} min read</div>
       {{ content }}
-      {% if linked_project %}
-      <hr>
-      <p><a class="key go sm" href="{{ '/projects/' | relative_url }}" style="text-decoration:none"><span>See {{ linked_project.title }} {% include icons.html name="arrow-right" px="16" %}</span></a></p>
-      {% endif %}
     </article>
+    {% if next_post %}
+    <div style="margin-top:var(--s5);max-width:760px;margin-left:auto;margin-right:auto">
+      <h2 style="margin-bottom:var(--s3)">Read next</h2>
+      {% include post-card.html post=next_post %}
+    </div>
+    {% endif %}
     <div class="card" style="margin-top:var(--s5);max-width:760px;margin-left:auto;margin-right:auto">
       {% include subscribe.html %}
     </div>
