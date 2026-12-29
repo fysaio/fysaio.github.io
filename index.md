@@ -2,7 +2,7 @@
 layout: default
 title: "Fisayo Omosanya | Software, policy, Africa"
 hero: yellow
-description: "Fisayo Omosanya (Praise Oluwafisayo Omosanya) is a software developer and writer from Nigeria. Open-source projects and essays on technology, policy and Africa's digital economy."
+description: "Fisayo Omosanya, also known as Praise Omosanya (Praise Oluwafisayo Omosanya), is a software developer and writer from Nigeria."
 ---
 {% include visible-posts.html %}
 {% assign latest_project = site.projects | sort: "date" | reverse | first %}
@@ -22,6 +22,7 @@ description: "Fisayo Omosanya (Praise Oluwafisayo Omosanya) is a software develo
           <div>
             <span class="tag">Developer and writer</span>
             <h1 style="margin-top:var(--s4)">Fisayo Omosanya</h1>
+            <p style="font-size:14px;color:var(--ink2);margin-top:var(--s2)">Praise Oluwafisayo Omosanya. Some people know me as Praise.</p>
             <p class="lede">I build open-source software and write about technology, policy and Africa's digital economy.</p>
             <div class="actions">
               <a class="key go" href="{{ '/writing/' | relative_url }}"><span>Read my writing {% include icons.html name="arrow-right" px="18" %}</span></a>
@@ -78,7 +79,7 @@ description: "Fisayo Omosanya (Praise Oluwafisayo Omosanya) is a software develo
       <div class="back about">
         <span class="tag">About me</span>
         <h2 style="margin:var(--s3) 0 var(--s5)">The person behind the writing</h2>
-        <p>I'm Fisayo Omosanya, a software developer and writer from Nigeria. My full name is Praise Oluwafisayo Omosanya, but everyone calls me Fisayo.</p>
+        <p>I'm Fisayo Omosanya, a software developer and writer from Nigeria. My full name is Praise Oluwafisayo Omosanya. Some people know me as Praise, others as Fisayo. Same person.</p>
         <p>I build open-source software in public and write about technology, policy, leadership and Africa's digital economy. This site is where the work and the thinking live.</p>
         <p>Music runs through everything I do. Jazz and blues first. Then African soul and indigenous African sounds: juju, highlife, Fuji. And Afrobeats, always.</p>
         <p>I love film, and African cinema runs deep for me: Kunle Afolayan, Kemi Adetiba, Tunde Kelani, Mati Diop, Abderrahmane Sissako, Youssef Chahine. I also follow Nolan, Villeneuve and Fincher. A good film and good food is how I switch off after a long month.</p>
